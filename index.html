@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>映像文化保護の世界地図 1946→2026 Ver 1.20</title>
+<meta name="description" content="配信の時代に、各国は自国の映像作品をどう守り、育てているか。フランス・EU・英・独・西・伊・米・加・韓と日本の政策を、「お金」「露出」「権利」の手段に分け、1946〜2026年の年表と到達段階で比べるダッシュボード。">
+<meta name="author" content="naohisastry">
+<meta property="og:site_name" content="SCREEN POLICY MAP (Naohisa Hashimoto Media Architecture Research)">
+<meta property="og:title" content="映像文化保護の世界地図 1946→2026 — お金・露出・権利">
+<meta property="og:description" content="フランス・EU・英・独・西・伊・米・加・韓と日本の映像文化保護政策を、「お金」「露出」「権利」に分けて年表と到達段階で比べるダッシュボード。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://naohisastry.github.io/screen-policy-map/">
+<meta property="og:image" content="https://naohisastry.github.io/screen-policy-map/social-preview.png">
+<meta property="og:image:secure_url" content="https://naohisastry.github.io/screen-policy-map/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="映像文化保護の世界地図 1946→2026 — お金・露出・権利">
+<meta name="twitter:description" content="フランス・EU・英・独・西・伊・米・加・韓と日本の映像文化保護政策を、「お金」「露出」「権利」に分けて年表と到達段階で比べるダッシュボード。">
+<meta name="twitter:image" content="https://naohisastry.github.io/screen-policy-map/social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --bg:#0a0e1a; --panel:#111726; --fg:#eef1f5; --fg2:#b8c0cc; --muted:#8a93a1; --line:#273041; --grid:#1d2433;
+  --c1:#4b93ec; --c2:#e46c36; --c3:#22ad7c; --c4:#9085e9; --other:#7c8494;
+  --accent:#9cc2f0; --warn:#ffb35c;
+  --up:#4fd1a1; --dn:#ff7a7a; --mx:#ffb35c;
+  --f-display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.7}
+header{max-width:1120px;margin:0 auto;padding:28px 16px 8px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,3.4vw,32px);line-height:1.35;margin:0 0 8px}
+.lead{color:var(--fg2);margin:0;max-width:820px}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,14,26,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:700 14px var(--f-body);padding:12px 12px 9px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)}
+main{max-width:1120px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin:0 0 18px}
+h2{font-family:var(--f-display);font-size:20px;margin:0 0 4px}
+h3{font-family:var(--f-display);font-size:16px;margin:0 0 4px}
+.sub{color:var(--fg2);font-size:13.5px;margin:0 0 12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 0 10px;font-size:13.5px;color:var(--fg2)}
+.ctrl .lb{font-size:12.5px;color:var(--muted);min-width:4em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--fg2);margin:4px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend b{font-weight:700;margin-right:4px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{fill:var(--muted);font:12px var(--f-body)}
+.axis path,.axis line{stroke:var(--line)}
+.grid line{stroke:var(--grid)}
+.grid path{display:none}
+.lbl{fill:var(--fg);font:12px var(--f-body)}
+.lbl.in{fill:#fff;font-weight:700}
+.lbl.m{fill:var(--fg2)}
+.note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.note b{color:var(--fg2)}
+.tip{position:fixed;pointer-events:none;background:#1b2234;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--fg);box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transition:opacity .08s;max-width:300px;z-index:20}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .k{color:var(--fg2)}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);font-size:13px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;margin-top:6px;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--fg2);font-weight:700}
+.seg-btns{display:flex;flex-wrap:wrap;gap:6px}
+.seg-btns button{background:#0d1322;border:1px solid var(--line);color:var(--fg2);font:700 13px var(--f-body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg-btns button[aria-pressed=true]{background:#1d2a44;border-color:var(--accent);color:var(--fg)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.kpi>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .v{font:900 26px var(--f-display);line-height:1.2}
+.kpi .v small{font-size:14px;font-weight:700;color:var(--fg2);margin-left:2px}
+.kpi .k{color:var(--fg2);font-size:12.5px}
+.kpi .n{color:var(--muted);font-size:12px}
+.prose p,.prose li{color:var(--fg2);font-size:14px}
+.prose h3{margin-top:18px}
+.prose table td,.prose table th{white-space:normal;text-align:left}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--fg2)}
+a{color:var(--accent)}
+.series{font:700 12px var(--f-body);letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+.hrow>div:first-child{min-width:0;flex:1 1 560px}
+.ver{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap}
+.srcitem,.srcitem p,.srcitem li{overflow-wrap:anywhere;word-break:normal}
+.ver .tag{color:var(--fg);border-color:var(--accent)}
+/* timeline */
+.trow{display:grid;gap:8px;border-top:1px solid var(--line)}
+.trow.hd{border-top:0;position:sticky;top:46px;background:var(--panel);z-index:2}
+.yr{font:700 13px var(--f-display);color:var(--fg2);padding-top:9px;border-right:2px solid var(--line)}
+.ch{font:700 14px var(--f-display);text-align:center;padding:6px 0;color:var(--fg)}
+.cd{font-size:13px;line-height:1.5;padding:6px 9px;margin:6px 0;border-left:4px solid;border-radius:0 6px 6px 0;cursor:pointer;background:rgba(255,255,255,.04)}
+.cd:hover{outline:1px solid var(--line)}
+.cd b{font-weight:700}.cd .s{color:var(--fg2);display:block;font-size:12px}
+.cd.up{background:rgba(34,173,124,.13)}.cd.dn{background:rgba(255,92,92,.13)}.cd.mx{background:rgba(255,179,92,.12)}
+.ar{font-weight:900;font-size:15px;margin-right:4px}.up .ar{color:var(--up)}.dn .ar{color:var(--dn)}.mx .ar{color:var(--mx)}.nt .ar{color:var(--muted)}
+.cd .tag{font-size:10.5px;padding:0 6px;margin-left:5px;vertical-align:1px}
+#dt{font-size:14px;padding:12px 14px;margin-top:12px;background:#0d1322;border:1px solid var(--line);border-radius:10px;color:var(--fg2)}
+#dt b{color:var(--fg)}
+/* matrix */
+table.mx{table-layout:fixed;font-size:13px}
+table.mx th,table.mx td{white-space:normal;text-align:left;vertical-align:top;padding:9px 8px}
+table.mx td.cn{font:700 14px var(--f-display);color:var(--fg)}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;margin-bottom:4px}
+.S8,.S7{background:#3987e5;color:#fff}.S6{background:#2a5a96;color:#e6f0fc}.S5{background:#1f3f66;color:#cfe0f7;border:1px solid #2a5a96}.S3{border:1px solid var(--accent);color:var(--accent)}
+.NO{background:#1d2433;color:var(--fg2)}.WD{border:1px solid var(--dn);color:var(--dn)}.NA{border:1px dashed var(--muted);color:var(--muted)}
+.cid{display:block;font-size:11px;color:var(--muted)}
+.note .cid,.legend .cid{display:inline;margin-left:4px}
+.tab:not(#t6) .cid{display:none}
+.qsec{margin-top:18px}
+tr.grp th{background:#1a2234;color:var(--fg);text-align:left;font-size:13px;padding:8px 10px}
+.srcl a{color:var(--accent)}
+.srcitem{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}.srcitem h3{margin:4px 0}
+footer.app-footer{max-width:none;border-top:1px solid var(--line);margin-top:8px;padding:20px 0 28px}
+.footer-container{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.footer-container p{margin:0}
+.footer-title{font-size:12.5px;color:var(--fg2);font-weight:500}
+.footer-sub{font-size:11.5px;color:var(--muted)}
+#footer-line{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:640px){.trow.hd{top:44px}table.mx{font-size:12px}}
+#jrm{min-width:680px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <div class="series">SCREEN POLICY MAP ・ 映像文化保護</div>
+      <h1>映像文化保護の世界地図　～お金・露出・権利～</h1>
+      <p class="lead">配信の時代に、各国は自国の映像作品をどう守り、どう育てているのか。フランス・EU・英国・ドイツ・スペイン・イタリア・米国・カナダ・韓国と日本の政策を、「お金」「露出」「権利」の3つの手段に分け、1946〜2026年の年表と、2026年11月時点の到達段階で比べました。すべて一次資料（法令・官報・規制機関・決算書・国会会議録）で確認した事実です。</p>
+    </div>
+    <div class="ver"><span class="tag">Ver 1.20</span><span>2026.12</span></div>
+  </div>
+</header>
+<nav><div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="t1">① 各国の政策年表</button>
+  <button role="tab" aria-selected="false" data-t="t2">② 手段別の到達段階</button>
+  <button role="tab" aria-selected="false" data-t="t3">③ フランスの制作投資</button>
+  <button role="tab" aria-selected="false" data-t="t4">④ Netflix現地法人</button>
+  <button role="tab" aria-selected="false" data-t="t5">⑤ 政府の財政支援</button>
+  <button role="tab" aria-selected="false" data-t="t7">⑦ 権利と露出</button>
+  <button role="tab" aria-selected="false" data-t="t8">⑧ 日本の選択</button>
+  <button role="tab" aria-selected="false" data-t="t9">⑨ 放送局の選択</button>
+  <button role="tab" aria-selected="false" data-t="t6">⑥ 補足・出典</button>
+</div></nav>
+<main>
+<section class="tab on" id="t1">
+  <div class="kpi">
+    <div><div class="k">仏・配信事業者の制作投資（認定額）</div><div class="v">5.25<small>億€</small></div><div class="n">2025年。政令前の2020年は0.21億€</div></div>
+    <div><div class="k">Netflixの仏での投資（申告額）</div><div class="v">3.08<small>億€</small></div><div class="n">2025年。映像2.50億€＋映画0.58億€</div></div>
+    <div><div class="k">Netflix現地法人の親会社側への支払い</div><div class="v">約8<small>割</small></div><div class="n">売上比。仏85.3%（2024年度）、韓81.0%（2025年度）</div></div>
+    <div><div class="k">日本政府のコンテンツ支援予算</div><div class="v">589<small>億円</small></div><div class="n">2026年度（前年度252億円）。義務ではなく支援</div></div>
+  </div>
+  <div class="card">
+    <h2>各国の政策年表（1946〜2026年）</h2>
+    <p class="sub">各国の映像政策の出来事を、年ごとに国別に並べた年表です。カードの左の帯は手段、地色と矢印は、作品の保護・支援が強まったか弱まったかを示します。カードを押すと、詳細が下に出ます。</p>
+    <div class="legend"><span><b style="color:var(--up);font-size:16px">↑</b>強化</span><span><b style="color:var(--dn);font-size:16px">↓</b>後退・見送り・反発</span><span><b style="color:var(--mx)">◆</b>取引（強化と後退を同時に）</span><span><b style="color:var(--muted)">―</b>中立</span></div>
+    <div class="legend"><span><i style="background:var(--c1)"></i>お金（課税・投資義務・支援）</span><span><i style="background:var(--c2)"></i>露出（上映枠・放送比率・表示優先）</span><span><i style="background:var(--c4)"></i>権利</span><span><i style="background:var(--other)"></i>組織</span></div>
+    <div class="ctrl"><span class="lb">比べ方</span><div class="seg-btns" id="pre"></div></div>
+    <div class="ctrl"><span class="lb">国・地域</span><div class="seg-btns" id="cty"></div></div>
+    <div class="ctrl"><span class="lb">手段</span><div class="seg-btns" id="mf"></div></div>
+    <div id="tl"></div>
+    <div id="dt">カードを押すと、詳細と根拠が表示されます。</div>
+    
+  <p class="note srcl">出典：各国の法令、規制当局・政府の公表資料、国会の会議録など。<a href="#src-timeline">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t2">
+  <div class="card">
+    <h2>手段別の到達段階（2026年11月時点）</h2>
+    <p class="sub">配信事業者に対して、各国が「お金」「露出」「権利」の制度をどこまで進めたかを、段階で色分けした一覧です。濃い色ほど実施に近い段階です。「未収集」は、まだ一次資料を集めていない欄で、「制度がない」とは区別しています。</p>
+    <div class="legend"><span><span class="st S8">施行</span></span><span><span class="st S6">決定・適用待ち</span></span><span><span class="st S5">法案</span></span><span><span class="st S3">検討</span></span><span><span class="st WD">撤回・廃止</span></span><span><span class="st NO">なし</span></span><span><span class="st NA">未収集</span></span></div>
+    <div class="tbl"><table class="mx" id="mx"><colgroup><col style="width:14%"><col style="width:28.6%"><col style="width:28.6%"><col style="width:28.6%"></colgroup>
+      <thead><tr><th>国・地域</th><th><span class="legend" style="margin:0"><span><i style="background:var(--c1)"></i>お金（配信の投資・拠出）</span></span></th><th><span class="legend" style="margin:0"><span><i style="background:var(--c2)"></i>露出（作品比率・表示優先）</span></span></th><th><span class="legend" style="margin:0"><span><i style="background:var(--c4)"></i>権利（独立制作の権利）</span></span></th></tr></thead><tbody></tbody></table></div>
+    
+  <p class="note">EUの指令は、加盟国に、同じ内容を自国の法律で定めるよう求めるEUの決まりで、その内容は加盟国に共通の最低限のルールです（例：配信カタログの30%以上を欧州作品に）。表では各国が実際に定めた制度を示し、EUは行に含めていません。配信カタログの比率は事業者が拠点を置く国の法律が、お金の義務は視聴者のいる国の法律が、テレビ画面の表示優先はその国で使われる画面に、それぞれかかります。</p>
+  <p class="note srcl">出典：各国の法令、規制当局・政府の公表資料。<a href="#src-matrix">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t3">
+  <div class="card" id="france-declared">
+    <h2>申告額：誰がいくら出しているか（2022〜2025年）</h2>
+    <p class="sub">フランスで、事業者が規制当局Arcomに届け出た作品への支出額（申告額、百万ユーロ）を、拠出したグループ別に積み上げたグラフです。白の点線は、Arcomが義務に数えた支出額（認定額）です。認定額は申告額の内訳ではなく、調整により申告額を上回る年もあります。映像作品・映画・合計を切り替えられます。</p>
+    <div class="seg-btns" id="c3dbtn"></div>
+    <div class="legend" id="c3dleg"></div>
+    <div id="c3d"></div>
+    
+    <details><summary>数値表</summary><div class="tbl" id="tb3d"></div></details>
+  <p class="note srcl">出典：Arcom『Chiffres clés de la production audiovisuelle／cinématographique』2022〜2025年版、『Données quantitatives』各年度。「その他の配信」はClaude計算。<a href="#src-france-declared">方法と注記は ⑥補足・出典</a></p>
+  </div>
+  <div class="card" id="france-certified">
+    <h2>認定額：フランスの制作投資義務の推移（2013〜2025年）</h2>
+    <p class="sub">フランスの制作投資義務で、規制当局Arcomが義務に数えた支出額（認定額、百万ユーロ）の2013〜2025年の推移です。2021年以降は、拠出した側（放送・配信）と作品の種類（映像作品・映画）に分けています。</p>
+    <div class="legend"><span><i style="background:#7c8494"></i>放送（2020年までは内訳なし）</span><span><i style="background:#5f6a80"></i>放送・映像作品</span><span><i style="background:#9aa3b5"></i>放送・映画</span><span><i style="background:var(--c2)"></i>配信・映像作品（2020年までは配信の合計）</span><span><i style="background:#f2a47e"></i>配信・映画</span></div>
+    <div id="c3"></div>
+    
+    <details><summary>数値表</summary><div class="tbl" id="tb3"></div></details>
+  <p class="note srcl">出典：Arcom『Chiffres 2025 du soutien à la création audiovisuelle et cinématographique』Figure 1、『Données quantitatives』各年度。2021年度の放送分はClaude計算。<a href="#src-france-certified">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t4">
+  <div class="card">
+    <h2>Netflix現地法人の売上の使い道（仏・英・韓）</h2>
+    <p class="sub">Netflixのフランス・英国・韓国の現地法人について、売上を100としたときの費用と営業利益の内訳を並べたグラフです。</p>
+    <div class="legend"><span><i style="background:var(--c1)"></i>親会社側への支払い</span><span><i style="background:var(--warn)"></i>マーケティング費（英・韓のみ区分開示）</span><span><i style="background:#3a4357"></i>その他の費用</span><span><i style="background:var(--c3)"></i>営業利益</span></div>
+    <div id="c4"></div>
+    
+    <details><summary>数値表</summary><div class="tbl" id="tb4"></div></details>
+  <p class="note srcl">出典：各現地法人の決算書（仏INPI、英Companies House、韓DART）。比率はClaude計算。<a href="#src-netflix-uses">方法と注記は ⑥補足・出典</a></p>
+  </div>
+  <div class="card" id="netflix-estimate">
+    <h2>売上から推定した義務額と、実績</h2>
+    <p class="sub">Netflixの現地法人の売上に各国の投資義務の率を掛けた①義務額の目安と、規制当局などが公表した実績（②申告額・③当局が認めた額）を、フランス・スペイン・イタリアで並べたグラフです。目安のもとにした売上の年と、実績の年は、各ラベルに示しています。国によって使える年が違うため、年はそろっていません。</p>
+    <div class="legend"><span><i style="background:transparent;border:2px dashed var(--fg2)"></i>①推定の義務額（売上×率）</span><span><i style="background:var(--c2)"></i>実績（②申告額／③当局が認めた額）</span><span><i style="background:repeating-linear-gradient(45deg,var(--c2) 0 3px,transparent 3px 6px);border:1px solid var(--c2)"></i>③当局の集計から計算した上限</span><span>単位：百万ユーロ</span></div>
+    <div id="c4b"></div>
+    
+    <details><summary>数値表</summary><div class="tbl" id="tb4b"></div></details>
+  <p class="note srcl">出典：各現地法人の決算書と報道、Arcom、CNMC、AGCOM。①は筆者推計、イタリアの実績はClaude計算の上限。<a href="#src-netflix-estimate">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t5">
+  <div class="card">
+    <h2>政府の財政支援：経済産業省が整理した各国の額</h2>
+    <p class="sub">経済産業省『エンタメ・クリエイティブ産業戦略2026』が、諸外国の財政支援として比較した額（億円）を並べたグラフです。日本は拡大後の政府全体の額です。</p>
+    <div class="legend"><span><i style="background:var(--other)"></i>各国（経産省の整理）</span><span><i style="background:var(--c1)"></i>日本（拡大後）</span><span><i style="background:transparent;border-left:2px dashed #fff;border-radius:0;width:6px"></i>日本（拡大前の位置）</span></div>
+    <div id="c5"></div>
+    
+  <p class="note srcl">出典：経済産業省『エンタメ・クリエイティブ産業戦略2026』（2026年8月）。<a href="#src-support">方法と注記は ⑥補足・出典</a></p>
+  </div>
+  <div class="card">
+    <h2>配信に義務を課さない国の手段</h2>
+    <p class="sub">配信事業者に売上連動の投資・拠出を課していない国が、代わりに何をしているか。</p>
+    <div class="tbl"><table class="mx"><colgroup><col style="width:14%"><col style="width:43%"><col style="width:43%"></colgroup>
+      <thead><tr><th>国</th><th>配信への義務</th><th>代わりの手段・動き</th></tr></thead>
+      <tbody>
+        <tr><td class="cn">日本</td><td><span class="st NO">なし</span><br>経産省の戦略2026は、諸外国の政策を「外国コンテンツの総量規制」と「自国コンテンツへのインセンティブ」に整理し、後者を選択<span class="cid">E-JP-19</span></td><td>政府全体の支援を252億円から589億円に拡大<span class="cid">E-JP-19</span></td></tr>
+        <tr><td class="cn">米国</td><td><span class="st NO">なし</span><br>連邦の義務なし<span class="cid">D-US-06</span></td><td>カリフォルニア州が2025年、映画・テレビの税額控除の年間上限を3.3億ドルから7.5億ドルに引き上げ<span class="cid">D-US-04</span></td></tr>
+        <tr><td class="cn">英国</td><td><span class="st NO">なし</span><br>下院委員会の5%課金の勧告（2025年）を、政府は対内投資の重要性を理由に導入せず<span class="cid">D-UK-07・12</span></td><td>表示優先（CTV）と、公共放送の独立制作25%（Channel 4は2026年から35%）で守る<span class="cid">D-UK-01・14</span></td></tr>
+        <tr><td class="cn">韓国</td><td><span class="st NO">なし</span><br>OTTは付加通信役務で、放送通信発展基金の拠出の対象外<span class="cid">C-KR-01・02</span></td><td>2024年に、前年売上の1%以内の分担金を課す議員法案が提出（審議状況は未確認）<span class="cid">C-KR-14</span></td></tr>
+      </tbody></table></div>
+  <p class="note srcl">出典：各国の法令・政府資料。<a href="#src-no-duty">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t7">
+  <div class="card" id="rights-independent">
+    <h2>独立制作のルール：制作会社に回す割合と、発注側が権利を持てる期間</h2>
+    <p class="sub">配信事業者や放送局が、投資義務などで出すお金（英国は番組の時間）のうち、発注側から独立した制作会社の作品に回さなければならない最低の割合と、その作品の権利を発注側が持てる期間の上限を、国別に比べたものです。</p>
+    <div class="hrow" style="gap:8px 28px">
+      <div style="flex:1 1 420px;min-width:0"><h3>義務のうち、独立した制作会社の作品に回す最低の割合（%）</h3><div id="c7a"></div></div>
+      <div style="flex:1 1 420px;min-width:0"><h3>発注側が権利を持てる期間の上限（か月）</h3><div id="c7b"></div></div>
+    </div>
+    <p class="note">仏は、事業者と規制当局の協定で、比率を50%まで下げ、権利の期間を96か月（独占60か月）まで延ばせます。独の70%は、配信事業者に独国内売上の8%以上を投資させる法案（2026年9月）の中の割合です。西は算定対象の収入が1,000万ユーロ以上の事業者が対象で、5,000万ユーロ以上には自治州の言語・女性だけが監督または創作した作品・映画の追加の枠があります（Ley 13/2022 第119条）。英のChannel 4の35%は2026年からです。加は2026年5月の決定です。「独立」の判定は、英は放送局の出資25%以下（2025年までは15%）、独の法案も25%以下、伊は「3年間で生産の9割超を1社に納めていない」か「二次利用の権利を持っている」ことです。米は1970年に3大ネットワークの番組の権益と配給を制限する規則（Fin-Syn）を設け、1995年に主要部分を廃止しました。</p>
+    <details><summary>国別の一覧（表）</summary><div class="tbl"><table class="mx"><colgroup><col style="width:11%"><col style="width:22%"><col style="width:23%"><col style="width:26%"><col style="width:18%"></colgroup>
+      <thead><tr><th>国</th><th>独立制作の比率</th><th>権利の期間</th><th>「独立」の判定</th><th>ルールが乗る義務</th></tr></thead>
+      <tbody>
+        <tr><td class="cn">フランス</td><td><span class="st S8">施行</span><br>映像作品：投資の3分の2以上<br>映画：撮影前の購入・出資の4分の3以上<span class="cid">A-FR-09・10</span></td><td>映像作品：各地域72か月以内（独占36か月以内）<br>映画：独占は各地域12か月以内<br>協定で比率を50%まで下げ、期間を96か月（独占60か月）まで延ばせる<span class="cid">A-FR-09・10</span></td><td>事業者と制作会社が互いに資本・議決権を持たず、共通の支配株主もいない。作品の権利期間にも上限<span class="cid">A-FR-11</span></td><td>配信事業者の投資義務（売上の20〜25%）<span class="cid">A-FR-04</span></td></tr>
+        <tr><td class="cn">ドイツ</td><td><span class="st S5">法案</span><br>投資額の70%以上<span class="cid">D-DE-02</span></td><td>独占権の譲渡は最長7年（制作会社の自己負担が5割超なら3年）。その後は制作会社に戻る<span class="cid">D-DE-03</span></td><td>発注側の出資25%以下。発注する事業者ごとに判定（A社から見て独立、B社から見て系列もありうる）</td><td>配信事業者の投資義務（独国内売上の8%、2026年9月の政府法案）<span class="cid">D-DE-01・02</span></td></tr>
+        <tr><td class="cn">スペイン</td><td><span class="st S7">施行</span><br>算定対象の収入が1,000万ユーロ以上の事業者は、義務額の70%以上をスペイン語（または自治州の公用語）の独立制作に。5,000万ユーロ以上は、独立制作枠のうち、自治州の公用語の作品15%以上・女性だけが監督または創作した作品30%以上の枠、別に独立制作の映画40%以上<span class="cid">D-ES-02・05</span></td><td>—</td><td>同じ企業グループに属さず、排他的な継続契約もないこと（Ley 13/2022 第112条）</td><td>事前出資義務（2022年の視聴覚法。細則は2026年11月の実施規則で改定し、2028年から適用）<span class="cid">D-ES-03・05</span></td></tr>
+        <tr><td class="cn">イタリア</td><td><span class="st S7">施行</span><br>投資義務の70%を、独立制作会社が過去5年以内に作ったイタリア語の作品に<span class="cid">D-IT-02</span></td><td>—</td><td>支配を受けていないことに加え、「3年間で生産の9割超を1社に納めていない」か「二次利用の権利を持っている」こと（TUSMA）</td><td>配信事業者の投資義務（国内純収入の16%）<span class="cid">D-IT-01</span></td></tr>
+        <tr><td class="cn">英国</td><td><span class="st S8">施行</span><br>公共放送の対象番組時間の25%以上（Channel 4は2026年から35%）<span class="cid">D-UK-06・14</span></td><td>数字の定めはなく、各局の実務規範（Terms of Trade）と交渉に委ねる<span class="cid">D-UK-05</span></td><td>放送局の出資25%以下（2025年までは15%。SI 2025/1235、2026年1月施行）</td><td>公共放送の免許<span class="cid">D-UK-05・06</span></td></tr>
+        <tr><td class="cn">カナダ</td><td><span class="st S6">決定・適用待ち</span><br>カナダ番組への支出の30%以上を、カナダ側が著作権の過半を持つ番組に<span class="cid">D-CA-11</span></td><td>—（著作権の帰属そのものを条件にする）</td><td>カナダ側が著作権の過半を持つこと<span class="cid">D-CA-11・13</span></td><td>大規模な放送グループと配信事業者のカナダ番組支出（2026年5月の決定）<span class="cid">D-CA-11</span></td></tr>
+        <tr><td class="cn">米国</td><td><span class="st WD">撤回・廃止</span><br>1970年、3大ネットワークの番組の財務的権益と配給を制限（Fin-Syn）<span class="cid">D-US-01</span></td><td>1995年に主要部分を廃止し、市場の取引に委ねる<span class="cid">D-US-02</span></td><td>—</td><td>—</td></tr>
+        <tr><td class="cn">日本</td><td><span class="st NO">なし</span><br>比率の定めなし</td><td>数字の定めなし。完全製作委託型番組は、原則として制作会社に著作権が帰属<span class="cid">E-JP-27・28</span></td><td>—</td><td>（義務なし）取引ガイドラインは取適法・独占禁止法の解釈を示す<span class="cid">E-JP-27</span></td></tr>
+      </tbody></table></div></details>
+    
+  <p class="note srcl">出典：各国の法令（仏・英・独・西・伊・加）、日本の取引ガイドライン。<a href="#src-rights-independent">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="rights-japan">
+    <h2>日本：権利の譲渡と、二次利用の窓口（制作会社と放送局の回答）</h2>
+    <p class="sub">総務省「令和6年度 放送コンテンツ製作取引実態調査」（放送局520社・制作会社341社が回答）から、完全製作委託型番組（原則として制作会社に著作権がある番組）について、①著作権の譲渡、②譲った制作会社の協議と対価、③二次利用の窓口（再放送・配信・海外販売などの窓口）の決まり方、④収益の配分と価格を示します。</p>
+    <div class="hrow" style="gap:8px 28px;margin-top:14px">
+      <div style="flex:1 1 420px;min-width:0">
+        <h3>①権利の譲渡：著作権を「持ちたかったのに譲った」ことがある</h3>
+        <div id="c7d"></div>
+        <p class="note">制作会社146社・放送局159社が回答。「譲った」には、共同で持つことや一部の権利の譲渡を含みます</p>
+      </div>
+      <div style="flex:1 1 420px;min-width:0">
+        <h3>②著作権を譲った29社の中身：協議と対価（社）</h3>
+                <div class="tbl"><table>
+          <tr><th>協議（1つを選ぶ）</th><th>社数</th></tr>
+          <tr><td>譲ったすべての番組で、事前に十分な協議をした</td><td>7</td></tr>
+          <tr><td>事前の協議で定めたルール・契約のひな形に基づいて決めた</td><td>5</td></tr>
+          <tr><td>協議した場合としなかった場合が、半分程度ずつ</td><td>6</td></tr>
+          <tr><td>放送局の示す条件に従い、協議はしなかった</td><td>9</td></tr>
+          <tr><td>協議しなかった（上記以外）</td><td>2</td></tr>
+          <tr><th>対価（複数回答）</th><th>社数</th></tr>
+          <tr><td>適正だった</td><td>8</td></tr>
+          <tr><td>協議が不十分で一方的に決められ、適正でなかった</td><td>12</td></tr>
+          <tr><td>他社の対価に比べて差別的で著しく低く、適正でなかった</td><td>0</td></tr>
+          <tr><td>自社の過去の対価に比べて著しく低く、適正でなかった</td><td>1</td></tr>
+          <tr><td>その他の理由で、適正でなかった</td><td>3</td></tr>
+          <tr><td>支払われなかった</td><td>6</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <h3 style="margin-top:18px">③二次利用の窓口は、どう決まったか（制作会社146社、複数回答）</h3>
+    <div id="c7c"></div>
+    <div class="legend" id="c7cleg"></div>
+    <div class="hrow" style="gap:8px 28px;margin-top:14px">
+      <div style="flex:1 1 420px;min-width:0">
+        <h3>③の参考：著作権の取引条件を発注前に定めていたテレビ局等（2015年、複数回答）</h3>
+        <div id="c7e"></div>
+        <p class="note">回答したテレビ局等281者に対する割合。出典：公正取引委員会『テレビ番組制作の取引に関する実態調査報告書』（2015年7月）</p>
+      </div>
+      <div style="flex:1 1 420px;min-width:0">
+        <h3>④収益の配分と価格</h3>
+        <div class="kpi" style="margin:6px 0 0">
+          <div><div class="k">二次利用の収益を制作会社に配分していなかった放送局</div><div class="v">29.5<small>%</small></div><div class="n">窓口を担った放送局146社のうち（複数回答）<span class="cid">E-JP-36</span></div></div>
+          <div><div class="k">価格転嫁の順位（放送局からの番組制作の受託）</div><div class="v">26<small>位／27業種</small></div><div class="n">中小企業庁の調査。ガイドライン改訂の理由の一つ<span class="cid">E-JP-30</span></div></div>
+        </div>
+      </div>
+    </div>
+  <p class="note srcl">出典：総務省『令和6年度 放送コンテンツ製作取引実態調査』、同『放送コンテンツの製作取引適正化に関するガイドライン』（第9版）、公正取引委員会（2015年）。<a href="#src-rights-japan">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="quota">
+    <h2>自国・地域の作品に充てさせる比率（配信のカタログ・地上波の放送・映画館）</h2>
+    <p class="sub">配信のカタログ、地上波の放送、映画館の3つのメディアごとに、自国・地域の作品に充てさせる比率を国別に並べたものです。比率の分母は、メディアによって違います（カタログの作品数、放送時間、映画館は国により上映日数か上映回数）。「未収集」は一次資料をまだ集めていない欄で、「なし」（制度がない）とは区別しています。</p>
+    <div class="qsec" id="quota-vod">
+      <h3>配信のカタログ（%）</h3><div id="c7f1"></div>
+      <details><summary>条文と対象の詳細（表）</summary><div class="tbl"><table class="mx"><colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+      <thead><tr><th>国</th><th>比率と根拠</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th colspan="2">配信のカタログ（分母：カタログの作品数）。事業者が拠点を置く国の法律がかかります</th></tr>
+        <tr><td class="cn">フランス</td><td><span class="st S8">施行</span><br>60%以上を欧州作品、40%以上をフランス語の作品（フランスの管轄の、一定規模以上のサービス）<span class='cid'>A-FR-13・41</span></td></tr>
+        <tr><td class="cn">スペイン</td><td><span class="st S7">施行</span><br>30%以上を欧州作品、そのうち半分以上をスペイン語・自治州の公用語の作品（2022年の視聴覚法）<span class='cid'>D-ES-06</span></td></tr>
+        <tr><td class="cn">イタリア</td><td><span class="st S7">施行</span><br>30%以上を欧州作品（目立たせて置く）。別に、過去5年以内の欧州作品を作品数の30%以上（TUSMA）<span class='cid'>D-IT-04</span></td></tr>
+        <tr><td class="cn">ドイツ</td><td><span class="st S8">施行</span><br>30%以上を欧州作品（目立たせて置く。州間メディア協定）<span class='cid'>D-DE-06</span></td></tr>
+        <tr><td class="cn">英国</td><td><span class="st S8">施行</span><br>30%以上を欧州作品（英国の作品を含む）、目立たせて置く（2020年11月から。英国の管轄の事業者。2024年のメディア法は国外の大手配信には広げていない）<span class='cid'>D-UK-15</span></td></tr>
+        <tr><td class="cn">カナダ</td><td><span class="st NO">なし</span><br>比率の定めは確認できず。見つけやすさを、事業者ごとの測定できる約束で定める枠組み（2026年5月）<span class='cid'>D-CA-14</span></td></tr>
+        <tr><td class="cn">米国</td><td><span class="st NO">なし</span><br>連邦の定めなし<span class='cid'>D-US-06</span></td></tr>
+        <tr><td class="cn">韓国</td><td><span class="st NO">なし</span><br>OTTは放送法の放送事業ではなく、比率の定めの対象外<span class='cid'>C-KR-01</span></td></tr>
+        <tr><td class="cn">日本</td><td><span class="st NO">なし</span><br>定めなし</td></tr>
+      </tbody></table></div></details>
+      <p class="note">EU加盟国は、EUの視聴覚メディアサービス指令により、配信カタログの30%以上を欧州作品にするルールを、自国の法律で定めなければなりません（加盟国共通の最低ライン）。西・伊・独の30%は、その最低ラインを国内法にしたもので、フランスはそれより高い比率を定めています。英国はEU離脱後も同じ30%を国内法に残しています。</p>
+    </div>
+    <div class="qsec" id="quota-tv">
+      <h3>地上波の放送（%）</h3><div id="c7f2"></div>
+      <details><summary>条文と対象の詳細（表）</summary><div class="tbl"><table class="mx"><colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+      <thead><tr><th>国</th><th>比率と根拠</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th colspan="2">地上波の放送（分母：放送時間）。自国の放送局が対象</th></tr>
+        <tr><td class="cn">フランス</td><td><span class="st S8">施行</span><br>映画の本数と映像作品の放送時間の60%以上を欧州作品（1990年の制定時はEC作品）、40%以上をフランス語原作の作品（1990年の制定時は50%、1992年の改正で40%）。視聴の多い時間帯にも適用し、時間帯の定め方は長編映画と映像作品で異なる（今の長編映画は原則20時30分〜22時30分〈政令第7条〉、映像作品は第14条で別に定める）<span class='cid'>A-FR-40</span></td></tr>
+        <tr><td class="cn">スペイン</td><td><span class="st S7">施行</span><br>年間の放送時間の51%以上を欧州作品、その半分以上をスペイン語・自治州の公用語の作品。10%以上を独立制作の欧州作品（2022年の視聴覚法）<span class='cid'>D-ES-07</span></td></tr>
+        <tr><td class="cn">イタリア</td><td><span class="st S7">施行</span><br>放送時間の過半を欧州作品。その中で、イタリア語の作品を公共放送は半分、民放は3分の1。公共放送は18〜23時の12%以上をイタリア語の作品に（TUSMA）<span class='cid'>D-IT-06</span></td></tr>
+        <tr><td class="cn">ドイツ</td><td><span class="st S8">施行</span><br>映画・ドラマ・ドキュメンタリーなどの放送時間の「主要な部分」を欧州作品に充てる（努力規定。数字の定めなし。州間メディア協定）<span class='cid'>D-DE-08</span></td></tr>
+        <tr><td class="cn">英国</td><td><span class="st S8">施行</span><br>実行可能な範囲で、放送時間の過半を欧州作品、10%以上を独立制作の欧州作品に（Ofcomの指針、2021年1月）<span class='cid'>D-UK-16</span></td></tr>
+        <tr><td class="cn">カナダ</td><td><span class="st S8">施行</span><br>夜（18〜24時）の放送時間の50%以上（公共放送は60%以上）をカナダ番組に（1987年のテレビ放送規則）<span class='cid'>D-CA-16</span></td></tr>
+        <tr><td class="cn">米国</td><td><span class="st NO">なし</span><br>連邦の定めなし<span class='cid'>D-US-06</span></td></tr>
+        <tr><td class="cn">韓国</td><td><span class="st S8">施行</span><br>地上波の総合編成局は年間放送時間の80%以上、専門編成局は60%以上を国内制作の番組に。ケーブル・衛星は50%以上、その他のチャンネルは40%以上（施行令が範囲を、2026年6月の告示が比率を定める）<span class='cid'>C-KR-15・16</span></td></tr>
+        <tr><td class="cn">日本</td><td><span class="st NO">なし</span><br>定めなし</td></tr>
+      </tbody></table></div></details>
+      <p class="note">伊の「うちイタリア語」の2本は、法律が定める「欧州作品の枠の半分・3分の1」を、欧州作品の枠を50%として放送時間に換算した参考値です。伊は1998年の法律で、ニュースなどを除いた放送時間の10%以上（公共放送は20%以上）を独立制作の欧州作品に充てるよう求めていました。</p>
+    </div>
+    <div class="qsec" id="quota-cinema">
+      <h3>映画館（%）</h3><div id="c7f3"></div>
+      <details><summary>条文と対象の詳細（表）</summary><div class="tbl"><table class="mx"><colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+      <thead><tr><th>国</th><th>比率と根拠</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th colspan="2">映画館（分母は国により上映日数か上映回数）</th></tr>
+        <tr><td class="cn">フランス</td><td><span class="st NO">なし</span><br>自国作品の比率の義務はなし。一定規模以上の映画館が、欧州作品などに充てる上映回数の最低割合などを「上映の約束」として示し、CNCが承認する<span class='cid'>A-FR-42</span></td></tr>
+        <tr><td class="cn">スペイン</td><td><span class="st S8">施行</span><br>暦年の上映回数の25%以上をEU加盟国の映画に（2007年の映画法第18条。第三国映画の字幕版は分母から除く）<span class='cid'>D-ES-08</span></td></tr>
+        <tr><td class="cn">イタリア</td><td><span class="st NO">なし</span><br>映画法（2016年）に上映枠の定めはなし。映画館への補助の条件として、欧州・イタリア作品の上映の約束を求めることができる（28条4項）<span class='cid'>D-IT-07</span></td></tr>
+        <tr><td class="cn">ドイツ</td><td><span class="st NO">なし</span><br>映画助成法（2025年施行）に上映枠の定めはなし<span class='cid'>D-DE-09</span></td></tr>
+        <tr><td class="cn">英国</td><td><span class="st WD">廃止</span><br>1927年の法律から英国映画の上映枠。1983年1月に停止し、1985年の映画法で根拠法を廃止<span class='cid'>D-UK-17</span></td></tr>
+        <tr><td class="cn">カナダ</td><td><span class="st NO">なし</span><br>連邦に上映枠はなし。Telefilm Canadaがカナダ映画を上映する館を助成（ケベック州法は未収集）<span class='cid'>D-CA-17</span></td></tr>
+        <tr><td class="cn">米国</td><td><span class="st NO">なし</span><br>連邦の定めなし<span class='cid'>D-US-06</span></td></tr>
+        <tr><td class="cn">韓国</td><td><span class="st S8">施行</span><br>1985年：年間上映日数の5分の2以上（365日営業なら146日）→ 2006年から5分の1以上（年73日）。米韓FTAに年73日で登録<span class='cid'>C-KR-10・11・12</span></td></tr>
+        <tr><td class="cn">日本</td><td><span class="st NO">なし</span><br>定めなし。1965年から行政指導のもとで業界の申し合わせ（年40日ほど邦画を上映）。2004年に文化審議会の作業部会が、クォータ制を「極端な措置」とした<span class='cid'>E-JP-08・09・24</span></td></tr>
+            </tbody></table></div></details>
+      <p class="note">日本は1965年から、通産省の行政指導のもとで、外国映画を中心に上映する映画館が年40日ほど邦画を上映する業界の申し合わせがありました。2004年に文化審議会の作業部会は、クォータ制を「極端な措置」としました。</p>
+    </div>
+  <p class="note srcl">出典：各国の法令。<a href="#src-quota">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="prominence">
+    <h2>テレビ画面での表示優先：各国の制度の比較</h2>
+    <p class="sub">テレビやストリーミング端末のホーム画面、リモコンのボタンなどで、公共放送などのサービスを目立たせる制度（プロミネンス）を、国別に比べた一覧です。</p>
+    <div class="tbl"><table class="mx"><colgroup><col style="width:11%"><col style="width:20%"><col style="width:23%"><col style="width:22%"><col style="width:24%"></colgroup>
+      <thead><tr><th>国・地域</th><th>段階</th><th>目立たせるサービス</th><th>義務を負う画面・基準</th><th>主な要件</th></tr></thead>
+      <tbody>
+        <tr><td class="cn">フランス</td><td><span class="st S8">施行</span><br>2022年から義務。Arcomが2024年9月に具体的なルールを決定<span class="cid">A-FR-18・24</span></td><td>「一般的利益」のサービス：公共放送に加え、無料の全国地上波の民放とその見逃し配信<span class="cid">A-FR-21</span></td><td>テレビメーカー・テレビOS、ストリーミング端末、ネット回線事業者のセットトップボックス、アプリストアなど。テレビは前年に国内で15万台以上（同じブランド・同じOSは1つと数える）<span class="cid">A-FR-18・19</span></td><td>たどり着き方を他より煩雑にしない。いちばん目立つサービスと同じ位置に置く。局名・番組名の検索では、その局自身の配信を最初に出す。EU域外の事業者にも直接適用<span class="cid">A-FR-22・23・24</span></td></tr>
+        <tr><td class="cn">英国</td><td><span class="st S8">施行</span><br>2024年のメディア法で創設。Ofcomの最終報告（2025年12月16日）を受けた指定規則で15のサービスを指定し（2026年7月1日施行）、Ofcomが2026年11月26日に実務規範の最終版を公表<span class="cid">D-UK-01・02・04</span></td><td>公共放送の配信アプリと番組<span class="cid">D-UK-04</span></td><td>英国内で実際に70万台以上使われているテレビのプラットフォーム。Google TV、LG webOS、Samsung（Tizen）、Roku OS、Amazon Fire TV OSなど15<span class="cid">D-UK-08・09</span></td><td>アプリ一覧、トップ画面、検索で目立たせる<span class="cid">D-UK-04</span></td></tr>
+        <tr><td class="cn">ドイツ</td><td><span class="st S8">施行</span><br>2020年11月の州間メディア協定で義務化。州のメディア機関が、民間の「Public Value」サービスを3年ごとに指定（2回目は2025年6月）<span class="cid">D-DE-07</span></td><td>公共放送（ARD・ZDFなど）の放送と配信、指定された民間の番組・配信<span class="cid">D-DE-07</span></td><td>ドイツ向けのテレビなどの画面（ユーザー・インターフェース）。拠点の国は問わない。日々の利用者が月平均2万人未満などの小さな画面は対象外<span class="cid">D-DE-07</span></td><td>放送は最初の選択画面ですぐ届き、見つけやすく。公共放送と指定サービスは見つけやすく。同じ種類のサービスを正当な理由なく差別しない<span class="cid">D-DE-07</span></td></tr>
+        <tr><td class="cn">イタリア</td><td><span class="st S6">決定・適用待ち</span><br>AGCOMが2025年10月に指針、2026年4月に対象サービスのリストを決定。リスト公表の12か月後から適用<span class="cid">D-IT-05</span></td><td>「一般的利益」のサービス：全国の総合編成の局の配信アプリ、地方局、その他の全国局（リストで指定）<span class="cid">D-IT-05</span></td><td>ネットにつながるテレビ、地上波・衛星のチューナー、ストリーミング端末、車載機器など。スマートフォン、タブレット、パソコン、ゲーム機は対象外<span class="cid">D-IT-05</span></td><td>ホーム画面の最初の段に専用の帯を置き、地上波の入口に続けて、全国の総合編成の局のアプリを地上波のチャンネル番号順に並べる<span class="cid">D-IT-05</span></td></tr>
+        <tr><td class="cn">カナダ</td><td><span class="st S6">決定・適用待ち</span><br>2026年5月の方針<span class="cid">D-CA-05・14</span></td><td>カナダ作品と先住民の作品</td><td>事業者ごとの「サービス条件」で、測定できる約束として定める<span class="cid">D-CA-14</span></td><td>原則を定める枠組み。作品のメタデータを改善する業界の作業部会を設置<span class="cid">D-CA-14</span></td></tr>
+        <tr><td class="cn">日本</td><td><span class="st S3">検討</span><br>実務者協議会（2024年12月・2025年2月）が「要件の方向性（仮説）」。2026年5月の取りまとめ（第4次）は効果が明らかでないとし、業界団体の自主規制の活用も含めて検討<span class="cid">E-JP-40・42・11</span></td><td>地上波の放送局の見逃し配信・同時配信のサービスと、地上波の放送<span class="cid">E-JP-40</span></td><td>一定規模以上の利用者を持つテレビ等のホーム画面と、リモコンの放送関連のボタン<span class="cid">E-JP-40</span></td><td>「適切な程度の顕著性」。具体は事業者間の協議で。目的は信頼できる情報を国民に届けることなど（「文化の保存・育成」は列挙の一つ）<span class="cid">E-JP-40・41</span></td></tr>
+      </tbody></table></div>
+    
+  <p class="note">EUの指令は、テレビ画面の表示優先を、加盟国が任意に定められる規定にしています。2026年に指令の見直しの意見募集があり、フランスやドイツなどが拘束力のあるルールを求めていますが、改正案は基準日時点で公表されていません。</p>
+  <p class="note srcl">出典：各国の法令、規制当局の公表資料。<a href="#src-prominence">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t8">
+  <div class="card" id="japan-timeline">
+    <h2>日本が「守る」道具を検討した年表と、その結末（1925〜2026年）</h2>
+    <p class="sub">国会の会議録と政府の文書から、日本が映画・放送・配信で国の関与を検討した出来事を並べた年表です。帯の色は出来事の性格を示します。項目を押すと、詳細が出ます。</p>
+    <div class="ctrl"><span class="lb">絞り込み</span><div class="seg-btns" id="jtf"></div></div>
+    <div class="legend" id="jtleg"></div>
+    <div id="jtl"></div>
+    <div id="jdt" style="font-size:14px;padding:12px 14px;margin-top:12px;background:#0d1322;border:1px solid var(--line);border-radius:10px;color:var(--fg2)">項目を押すと、ここに詳細と根拠が出ます。</div>
+  <p class="note srcl">出典：国会会議録検索システム（帝国議会を含む）、政府の文書。<a href="#src-japan-timeline">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="japan-prewar">
+    <h2>戦前・戦時の統制と、戦後の転換（映画と放送）</h2>
+    <p class="sub">戦前・戦時と戦後の、映画と放送に対する国の統制と、その転換を並べた表です。</p>
+    <div class="tbl"><table class="mx"><colgroup><col style="width:10%"><col style="width:30%"><col style="width:30%"><col style="width:30%"></colgroup>
+      <thead><tr><th></th><th>戦前・戦時（1925〜1945年）</th><th>占領（1945〜1952年）</th><th>戦後の警戒</th></tr></thead>
+      <tbody>
+        <tr><td class="cn">映画</td>
+          <td><b>1925年</b> 内務省の検閲規則で、検閲を全国統一<span class="cid">E-JP-63</span><br><b>1939年</b> 映画法：製作・配給の許可制、検閲、<b>第15条</b> 特定の映画の上映命令、<b>第16条</b> 外国映画の上映の「種類又ハ数量ノ制限」<span class="cid">E-JP-64</span><br>木戸幸一内務大臣：外国映画の制限は、悪影響の防止と日本映画の市場拡大の両面から<span class="cid">E-JP-65</span></td>
+          <td><b>1945年10月16日</b> 総司令部の指令（SCAPIN-146）：政府の統制の撤廃。警察の権限として「上映される外国映画の比率の管理」などを挙げ、自由な人々が警察に委ねる権限ではないとした<span class="cid">E-JP-66</span><br><b>1945年12月26日</b> 映画法を廃止<span class="cid">E-JP-67</span><br><b>1949年</b> 業界の自主規制の機関（旧映倫）が発足<span class="cid">E-JP-68</span></td>
+          <td><b>1956年</b> 映画法の制定が報じられ、国会で「またぞろ戦前のように文化に対する統制を加えるのではないか」と質される。文部大臣は、映画を対象とした検閲の法律は作らないと答弁<span class="cid">E-JP-72</span></td></tr>
+        <tr><td class="cn">放送</td>
+          <td><b>1926年</b> 政府の主導で日本放送協会を設立。逓信省の監督のもとで統制が強まる（1934年の機構改革、1936年の内閣情報委員会）<span class="cid">E-JP-69</span></td>
+          <td><b>1950年</b> 放送法：第1条で「放送の不偏不党、真実及び自律を保障」。政府委員は、番組の検閲・監督を「一切行わない」、編集は放送事業者の「自律」に任せると説明<span class="cid">E-JP-70・73</span><br>辻寛一議員（1950年4月）：軍閥・官僚が放送を宣伝の手段に使ったやり方は「断じて」再演させるべきではない<span class="cid">E-JP-71</span></td>
+          <td>電波監理委員会（政府から独立）は1952年に廃止され、郵政省に移る<span class="cid">E-JP-73</span></td></tr>
+      </tbody></table></div>
+    
+  <p class="note srcl">出典：官報、国会会議録、総司令部指令（SCAPIN-146）ほか。<a href="#src-japan-prewar">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="japan-reach">
+    <h2>日本が検討した「守る」道具と、その到達点</h2>
+    <p class="sub">日本が検討した「守る」道具ごとに、海外の仕組みの調査から実施まで、どの段階まで進んだかを示した表です。濃い色ほど先の段階まで進んだことを示します。</p>
+    <div class="tbl"><table class="mx" id="jrm"><colgroup><col style="width:19%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:21%"></colgroup>
+      <thead><tr><th>道具</th><th>海外の仕組みを把握</th><th>審議会などで検討</th><th>法案を準備</th><th>法律で実施</th><th>結末</th></tr></thead>
+      <tbody></tbody></table></div>
+    <h3 style="margin-top:16px">代わりに選んだ道具</h3>
+    <div id="c8b"></div>
+    
+  <p class="note srcl">出典：国会会議録、政府の審議会・検討会の資料。<a href="#src-japan-reach">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="japan-convention">
+    <h2>文化多様性条約の締結状況（主要国）</h2>
+    <p class="sub">ユネスコの「文化的表現の多様性の保護及び促進に関する条約」（2005年採択）を、日本と主要国（カナダ・フランス・スペイン・英国・ドイツ・イタリア・韓国）が、2005年の採択から締結までにかかった年数を矢印で示したグラフです（締結の年は年単位）。</p>
+    <div id="c8c"></div>
+    
+    
+  <p class="note srcl">出典：条約の締約国一覧（オランダ政府の条約データベース）、日本ユネスコ国内委員会・文部科学省の資料。<a href="#src-japan-convention">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="japan-budget">
+    <h2>財政支援の比較と、日本の予算の拡大</h2>
+    <p class="sub">経済産業省『エンタメ・クリエイティブ産業戦略2026』が示した、各国の映像・コンテンツへの財政支援の額と、日本の政府全体の支援の拡大を並べたグラフです（億円）。</p>
+    <div id="c8e"></div>
+    <p class="note">日本の白の点線は拡大前（252億円）。経産省の支援は102億円から356億円に拡大しました。政府全体の増加分337億円のうち254億円が経産省分です（いずれも拡大後から拡大前を引いた値）。同戦略は、日本の支援はこれまで100〜200億円程度で推移してきたとしています。</p>
+    
+  <p class="note srcl">出典：経済産業省『エンタメ・クリエイティブ産業戦略2026』（2026年8月）。<a href="#src-japan-budget">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t9">
+  <div class="card" id="broadcaster-funding">
+    <h2>キー局5社の番組制作費の推移と、政府全体の支援額</h2>
+    <p class="sub">在京キー局5社が開示している番組制作費（各社の単体）を、2014年3月期から2026年3月期まで局別に積み上げたグラフです（億円）。棒の上の数字は5社の合計です。点線は、経済産業省が示す政府全体の映像・コンテンツへの財政支援の額（拡大後589億円）です。</p>
+    <div class="legend"><span><i style="background:#FFC000"></i>日本テレビ</span><span><i style="background:#FF66FF"></i>テレビ朝日</span><span><i style="background:#4B93EC"></i>TBS</span><span><i style="background:#00B0F0"></i>テレビ東京</span><span><i style="background:#FF0000"></i>フジテレビ</span></div>
+    <div id="c9a"></div>
+    <p class="note">2014年3月期から2026年3月期にかけて、5社計は460億円減（11%減）。フジテレビは364億円減（37%減）で、5社計の減少分の約8割。日本テレビは8.2%減、テレビ朝日は3.5%減、テレビ東京は3.8%減、TBSは2.7%増。2026年3月期の5社計（3,658億円）は、政府全体の支援（589億円）の約6.2倍（対象も会計上の性質も違う額なので、規模の目安）。2015年3月期（13年間で最大）から2024年3月期の減少は約519億円。いずれも各社の百万円単位の開示値から計算しました。</p>
+  <p class="note srcl">出典：各社の決算資料・有価証券報告書、経済産業省『エンタメ・クリエイティブ産業戦略2026』。<a href="#src-broadcaster-funding">方法と注記は ⑥補足・出典</a></p>
+  </div>
+
+  <div class="card" id="uk-indie">
+    <h2>英国の独立制作会社の売上の推移</h2>
+    <p class="sub">英国の独立制作会社の業界団体Pactが、毎年の調査（Pact Census）で示す、英国の独立制作会社のテレビ番組の売上の合計（億ポンド）と、実務規範（Terms of Trade）が導入されたころの規模を並べたグラフです。</p>
+    <div id="c9b"></div>
+    <div class="kpi" style="margin:10px 0 0">
+      <div><div class="k">二次利用の権利から得た収入</div><div class="v">5.1<small>億ポンド</small></div><div class="n">2024年。前年から17.2%増え、過去最高の水準に戻った</div></div>
+      <div><div class="k">海外からのテレビ収入が売上に占める比率</div><div class="v">41.1<small>%</small></div><div class="n">2025年</div></div>
+    </div>
+    <p class="note">導入時の約8.5億ポンドは、Pactが「実務規範が導入された20年以上前」の規模として示す値です（円は2004年の相場で換算）。各年の値は、その年の翌年に公表された調査の値で、後の調査で改訂されることがあります。円に換算すると、導入時約1,700億円、2022年約6,400億円、2025年約7,500億円、二次利用の収入（2024年）約990億円（それぞれの年の英ポンドの年平均の相場で換算）。</p>
+  <p class="note srcl">出典：Pact（Supporting Growth、Pact Census 2023・2024・2025・2026の公表資料）。<a href="#src-uk-indie">方法と注記は ⑥補足・出典</a></p>
+  </div>
+  <div class="card" id="entry">
+    <h2>テレビ画面の入口：視聴時間、TVerの利用、配信広告</h2>
+    <p class="sub">関東のコネクテッドTV視聴世帯で、地上波の各局と動画サービスがテレビで1日に見られた時間（2025年）と、TVerの月間ユニークブラウザ数（MUB）、放送局の配信の広告費とそのネット広告の媒体費に占める比率を並べたものです。</p>
+    <div class="kpi" style="margin:6px 0 14px">
+      <div><div class="k">TVerの月間ユニークブラウザ数（MUB）</div><div class="v">4,460<small>万</small></div><div class="n">2025年12月。過去最高</div></div>
+    </div>
+    <h3>コネクテッドTV視聴世帯で、テレビが1日に見られた時間（分、2025年、関東）</h3>
+    <div class="legend"><span><i style="background:#7c8494"></i>地上波の放送局</span><span><i style="background:var(--c2)"></i>動画サービス</span><span><i style="background:var(--c1)"></i>TVer</span></div>
+    <div id="c9c"></div>
+    <h3 style="margin-top:18px">ネット広告の媒体費と、そのうち放送局の配信の広告費（テレビメディア関連動画広告費、億円）</h3>
+    <div class="legend"><span><i style="background:#3a4356"></i>ネット広告の媒体費（全体）</span><span><i style="background:var(--c1)"></i>うち放送局の配信の広告費（%は全体に占める比率）</span></div>
+    <div id="c9d"></div>
+    <p class="note">視聴時間は、REVISIOの調査パネル（関東の2,000世帯）のうち、ネットにつながったテレビで視聴した世帯の平均（世帯のテレビがついている時間の中で、1日あたり）。上位10の放送局・サービスを載せています。広告の比率は、テレビメディア関連動画広告費をインターネット広告媒体費で割って計算しました。</p>
+  <p class="note srcl">出典：REVISIO「コネクテッドTV白書2026」発表資料、TVerプレスリリース（2026年1月9日）、電通「2025年 日本の広告費」。<a href="#src-entry">方法と注記は ⑥補足・出典</a></p>
+  </div>
+</section>
+<section class="tab" id="t6">
+  <div class="card prose" id="sources-by-figure">
+    <h2>図ごとの出典と方法</h2>
+    <p class="sub">各図の出典・計算の方法・読むときの注意と、根拠をたどるための主張IDです。</p>
+    <div id="src-timeline" class="srcitem"><h3>各国の政策年表（1946〜2026年）</h3><p><b>注記：</b>2000年以前の出来事は、日本・フランス・米国・英国・韓国・スペイン・イタリア・ドイツを収録しています（カナダは収集中）。「強化・後退」は保護・支援の向きの分類で、政策の良し悪しの評価ではありません。</p><p><b>読み取りの補足：</b>左端が年、右に選んだ国が並びます。カードの左の帯は手段、地色と矢印は、作品の保護・支援が強まったか弱まったかを示します。カードを押すと、詳細と根拠（主張ID）が下に出ます。</p><details><summary>主張ID</summary><ul><li>JP 1950-04 映画産業振興決議：E-JP-22</li><li>JP 1950-07 輸入はGHQの許可制：E-JP-23</li><li>JP 1958-04 欧州映画も輸入可に：E-JP-01</li><li>JP 1962-03 業界が補助金を辞退：E-JP-02、E-JP-03</li><li>JP 1963-12 上映枠を審議会で検討：E-JP-04、E-JP-05</li><li>JP 1965-05 上映枠法案を見送り：E-JP-06、E-JP-07、E-JP-08、E-JP-09、E-JP-25</li><li>JP 1966 輸出振興の製作融資：E-JP-10</li><li>JP 2004-09 上映枠を「極端な措置」と否定：E-JP-24</li><li>JP 2025-06 経産省 海外売上20兆円：E-JP-13、E-JP-16、E-JP-18</li><li>JP 2026-04 総務省 CTVプロミネンスを検討：E-JP-11</li><li>JP 2026-08 経産省 戦略2026で予算拡大：E-JP-19、E-JP-20</li><li>FR 1946-05 ブルム＝バーンズ協定：A-FR-35</li><li>FR 1946-10 CNC創設：A-FR-36</li><li>FR 1948 チケット課税で自動支援：A-FR-37</li><li>FR 1959-06 興行収入前貸の創設：A-FR-38</li><li>FR 1984 支援をテレビ番組に拡張：A-FR-39</li><li>FR 1990-01 放送の作品比率：A-FR-40</li><li>FR 2021-07 SMAD政令：A-FR-01、A-FR-04、A-FR-07、A-FR-15、A-FR-17</li><li>FR 2021-07 独立制作の権利条件：A-FR-09、A-FR-10</li><li>FR 2025-02 メディア・クロノロジー協定：A-FR-31</li><li>FR 2025-09 Disney+協定改定：B-FR-10</li><li>FR 2025 Netflix申告額：B-FR-05</li><li>FR 2026 配信3社が国務院に提訴：B-FR-07</li><li>EU 2018-11 AVMS指令改正：D-EU-01、D-EU-02、D-EU-03</li><li>EU 2026 指令見直し：D-EU-08、D-EU-10</li><li>UK 2024-05 Media Act 2024：D-UK-01</li><li>UK 2025-07 配信5%課金を政府が拒否：D-UK-07、D-UK-12</li><li>UK 2026-07 15のCTVプラットフォームを指定：D-UK-02、D-UK-08、D-UK-09</li><li>UK 2026-11 Ofcomが実務規範の最終版を公表：D-UK-04</li><li>DE 2026-09 配信の8%投資義務法案：D-DE-01、D-DE-02、D-DE-03</li><li>ES 2022-07 配信にも5%事前出資：D-ES-05</li><li>ES 2026-11 事前出資の細則を改定：D-ES-01、D-ES-03</li><li>IT 2024 配信の16%投資義務：D-IT-01、D-IT-02</li><li>US 1970 Fin-Syn・PTAR：D-US-01</li><li>US 1995 Fin-Syn・PTARを廃止：D-US-02、D-US-03</li><li>US 2025-07 州の税額控除を拡大：D-US-04</li><li>CA 2023-04 Online Streaming Act：D-CA-00</li><li>CA 2024-06 配信に5%の基礎拠出：D-CA-01、D-CA-03</li><li>CA 2026-05 番組支出の再設計：D-CA-04、D-CA-10</li><li>CA 2026-06 政府が政策指令の見直しを表明：D-CA-06</li><li>CA 2026-07 基礎拠出を政府資金に置き換える意向：D-CA-04、D-CA-07、D-CA-15</li><li>KR 2025-10 放送メディア通信委員会：C-KR-01、C-KR-02、C-KR-03</li><li>KR 2026-04 Netflix税務訴訟の一審：C-KR-08</li><li>KR 1985-07 国産映画の上映義務を法定化：C-KR-09、C-KR-12</li><li>KR 2006-07 上映義務を半減：C-KR-10、C-KR-13</li><li>KR 2007 米韓FTAに上映義務を登録：C-KR-11</li><li>UK 1990-11 独立制作25%を義務化：D-UK-13</li><li>UK 2025-10 独立制作比率の更新：D-UK-14</li><li>ES 1999-06 テレビ局に収入5%の出資義務：D-ES-04</li><li>KR 2024-07 OTTに基金分担金を課す法案：C-KR-14</li><li>IT 1998-04 放送の欧州作品比率と投資：D-IT-03</li><li>DE 1967-12 映画助成法と映画拠出金：D-DE-05</li></ul></details></div>
+    <div id="src-matrix" class="srcitem"><h3>手段別の到達段階（2026年11月時点）</h3><p><b>注記：</b>2026年12月3日の改訂で、EU（共通）の行を外しました。EUの指令は加盟国が国内法で実施する最低ラインで、各国の制度と同じ表に並べると、EUが制度を運用しているように読めるためです。指令の内容（主張ID D-EU-01〜03・05・08・10）は、各表の注記と年表（EU：加盟国共通の枠組み）で示しています。</p><p><b>注記：</b>根拠は各欄の主張IDを参照（⑥補足・出典）。韓国の「権利」は未収集です。</p><p><b>読み取りの補足：</b>配信事業者に対して、各国が制度をどこまで進めたか。濃い色ほど実施に近い段階です。「未収集」は、まだ一次資料を集めていない欄で、「制度がない」とは区別しています。</p><details><summary>主張ID</summary><ul><li>フランス（お金）：A-FR-01〜04・07</li><li>フランス（露出）：A-FR-13・14・18〜24・41</li><li>フランス（権利）：A-FR-09・10</li><li>イタリア（お金）：D-IT-01・02</li><li>イタリア（露出）：D-IT-04・05</li><li>イタリア（権利）：D-IT-02</li><li>スペイン（お金）：D-ES-01〜03・05、B-ES-01</li><li>スペイン（露出）：D-ES-06</li><li>スペイン（権利）：D-ES-02・05</li><li>ドイツ（お金）：D-DE-01・02・04</li><li>ドイツ（露出）：D-DE-06・07</li><li>ドイツ（権利）：D-DE-03</li><li>英国（お金）：D-UK-07・12</li><li>英国（露出）：D-UK-01〜04</li><li>英国（権利）：D-UK-05・06・13・14</li><li>カナダ（お金）：D-CA-04・06〜08</li><li>カナダ（露出）：D-CA-05・14</li><li>カナダ（権利）：D-CA-11</li><li>米国（お金）：D-US-04〜06</li><li>米国（露出）：D-US-06</li><li>米国（権利）：D-US-01〜03</li><li>韓国（お金）：C-KR-01・02・14</li><li>韓国（露出）：C-KR-09〜13・15・16</li><li>日本（お金）：E-JP-12・19・20</li><li>日本（露出）：E-JP-11</li><li>日本（権利）：E-JP-26〜29</li></ul></details></div>
+    <div id="src-france-declared" class="srcitem"><h3>申告額：誰がいくら出しているか（2022〜2025年）</h3><p><b>注記：</b>出典：Arcom『Chiffres clés de la production audiovisuelle／cinématographique』2022〜2025年版の拠出者別の円グラフ（主張ID B-FR-13・14）。映像作品は申告額の総額（作品以外の支出を含む）。「その他の放送」はAltice（RMC BFM）・Orange（OCS）・NRJなど。映画のCanal+は2024年からOCSを含みます。「その他の配信」は配信合計からNetflixを差し引いた値（Claude計算）で、Disney+・Prime Video・Apple TVなどの合計です。「合計」では、映画のNetflixの額がない2024年は配信を分けられないため、配信全体を一つにまとめています。認定額は『Données quantitatives』各年度の集計表（主張ID B-FR-12）。Netflixの割合はArcomの本文による（主張ID B-FR-05・06）。申告額は作品以外の支出も含む総額で、認定額はArcomによる上乗せ・減額や繰り越しの上限を反映するため、両者は一致しません（2023年の配信・映像作品は、繰り越しの上限で申告299に対し認定266）。<br>参考：Disney+は2025年9月のArcomとの協定改定で、投資率をフランスでの純売上の25%に上げ、2025〜2027年の3年間で最低2.05億ユーロを投じる（主張ID B-FR-10）。投資先は欧州の作品かフランス語の作品に限られ、義務額の原則85%以上はフランス語の作品に充てる（協定で60%まで引き下げ可。主張ID A-FR-07・34）。</p><p><b>読み取りの補足：</b>事業者が届け出た投資額（申告額）を、拠出したグループ別に積み上げました。白の点線は、Arcomが条件に合うと認め、義務に数えた支出額（認定額）です。認定額には追加・減額・繰り越しの調整が入るため、申告額を上回る年もあります（映画の2023年など）。合計で見ると、申告額と認定額の差は1〜3%です。映像作品は公共放送のFrance Télévisionsが最大で、配信は約3分の1まで伸びています。映画はCanal+が最大ですが、2025年は配信が3割近くに増えました。配信事業者の内訳でArcomが金額を公表しているのはNetflixだけです（映像作品は2024年以降、映画は2025年）。映像作品で見ると、Netflixは2024年222（全事業者の19%）、2025年250（約21%）で、民放最大手のTF1（184）を上回り、France Télévisionsに次ぐ2番目の拠出者です。2025年の映画は58（約13%）でした。</p></div>
+    <div id="src-france-certified" class="srcitem"><h3>認定額：フランスの制作投資義務の推移（2013〜2025年）</h3><p><b>注記：</b>出典：2013〜2020年はArcom『Chiffres 2025 du soutien à la création…』（2026年9月）Figure 1（主張ID B-FR-01・02）。2021年以降はArcom『Données quantitatives』各年度の集計表（2022〜2025年度）で、2021年度の放送分は総額（映像978・映画429）から配信分を差し引いたClaude計算（主張ID B-FR-12）。各年の合計はFigure 1の総額と一致します。配信には少額の都度課金VODを含みます。</p><p><b>読み取りの補足：</b>上の申告額のうち、投資先などの条件に合うと規制当局Arcomが認め、義務に数えた支出額（認定額、百万ユーロ）の長期推移です。2021年7月の政令（SMAD）で国外の配信事業者も対象になり、配信の比重が一気に高まりました。2021年以降は、拠出した側（放送・配信）と作品の種類（映像作品・映画）に分けています。配信の伸びは映像作品が中心で、2025年は映画も前年の約1.7倍に増えました。放送は12億ユーロ前後で推移してきましたが、2025年は映像作品・映画とも減っています。</p></div>
+    <div id="src-netflix-uses" class="srcitem"><h3>Netflix現地法人の売上の使い道（仏・英・韓）</h3><p><b>注記：</b>出典：Netflix Services France SAS 決算書（INPI公示）、Netflix Services UK Limited 年次決算書（Companies House、2024・2025年12月期。2023年度は2024年度の比較列）、넷플릭스서비시스코리아 監査報告書（DART）。比率は売上に対する計算値（主張ID B-FR-09、B-X-05・06、C-KR-05・06）。英国法人の配給手数料は損益計算書注記2.2「Distribution fees to Netflix Group Companies」で、Netflix International B.V.との販売契約に基づくと記載。仏2025年度は関連会社注記が公示されていないため除外。仏法人はマーケティング費を区分していないため「その他」に含みます。<b>仏の投資義務を負うのは現地法人ではなくサービス提供主体と見られ、投資額は現地法人の決算には表れません。</b></p><p><b>読み取りの補足：</b>売上を100としたときの内訳です。3か国とも売上の約8〜9割を親会社側に配給手数料として払い、営業利益は2〜3%前後にとどまります。投資義務の重いフランスでも、義務のない英国・韓国でも、現地法人の構造はほぼ同じです。</p></div>
+    <div id="src-netflix-estimate" class="srcitem"><h3>売上から推定した義務額と、実績</h3><p><b>注記：</b><b>①推定の方法：</b>フランス＝2024年度の現地法人売上16.40億€×20%、スペイン＝2023年の売上6.91億€×5%、イタリア＝2024年の売上7.41億€×16%。<br><b>実績：</b>フランスはArcomへの2025年の申告額（映像2.50億＋映画0.58億€）。スペインは規制当局CNMCの決定（2025年12月1日）にある2024年の投資額で、申告5,082万€のうち義務に数えた5,076万€＋基金拠出269万€。義務額そのものは機密で、決定は「義務を上回った」とだけ記載しています。イタリアは規制当局AGCOMの2026年の年次報告で、EU域内に拠点を置く配信事業者の欧州作品への投資（2024年）に占めるNetflixの割合が40.9%（Prime Video 35.3%、Disney+ 12.6%、Apple 5.7%、Paramount+ 5.5%）。投資の合計3.44億€（国内に拠点を置く2事業者を含む）に40.9%を掛けた1.41億€を上限としました。割合の分母は5社の合計とみられ、実際の額はこれより小さくなります。<br><b>注意：</b>義務の算定に使う売上は、各国の制度で定義が違い（税・広告収入の扱い、何年前の売上か）、現地法人の決算売上とは一致しません。スペイン・イタリアの売上は、商業登記所の決算を報じた記事によります。<br><b>参考（仮定）：</b>英国には義務がありません。下院委員会が勧告した5%を2024年の英国法人売上（決算書の1,849,599千ポンド。表示は約18.5億ポンド）に当てはめると、約0.92億ポンド（92,480千ポンド）です。丸めた18.5億ポンドからは計算していません（勧告の対象は英国での加入収入で、法人の売上全体とは一致しないため、規模感の目安）（主張ID B-X-02〜05、B-ES-01、B-IT-01）。</p><p><b>読み取りの補足：</b>現地法人の売上に各国の投資義務の率を掛けて、①義務額の目安を出しました（筆者推計）。実績は国によって公表される段階が違い、フランスは②事業者の申告額、スペインは③当局が認めた額、イタリアは③当局の集計から計算した上限です。フランスは目安の約94%を申告し、スペインは目安を5割ほど上回る額が認められ、イタリアは目安が上限の範囲に収まります。スペインは当局の決定で、義務を上回ったことが確認できます。フランスは申告額、イタリアは集計から計算した上限との比較で、義務額を上回ったかどうかまでは確認できません。</p></div>
+    <div id="src-support" class="srcitem"><h3>政府の財政支援：経済産業省が整理した各国の額</h3><p><b>参考換算：</b>フランスの配信事業者の投資義務の認定額（2025年、5.25億ユーロ）を、経産省がこの比較で使った為替レート（2024年の年間平均、1ユーロ＝162.45円。同戦略p.22の脚注25）で円に換算すると、約853億円です（Claude計算）。</p><p><b>注記：</b>出典：経済産業省『エンタメ・クリエイティブ産業戦略2026』（2026年8月）p.22〜23（主張ID E-JP-19・20）。米国は州の税額控除、フランスはCNCの年次報告を出典とする額で、<b>フランスの額には配信事業者の投資義務（③の5.25億ユーロ）は含まれない</b>。経産省は日本の支援を「100〜200億円程度で推移」と記し、経産省分を102億円から356億円、政府全体を252億円から589億円に拡大した。</p><p><b>読み取りの補足：</b>経済産業省の『エンタメ・クリエイティブ産業戦略2026』が、諸外国の財政支援として比較した額（億円）。日本は拡大後の政府全体の額で、拡大前は252億円。</p></div>
+    <div id="src-no-duty" class="srcitem"><h3>配信に義務を課さない国の手段</h3><details><summary>主張ID</summary><ul><li>日本：E-JP-19、E-JP-19</li><li>米国：D-US-06、D-US-04</li><li>英国：D-UK-07・12、D-UK-01・14</li><li>韓国：C-KR-01・02、C-KR-14</li></ul></details></div>
+    <div id="src-rights-independent" class="srcitem"><h3>独立制作のルール：制作会社に回す割合と、発注側が権利を持てる期間</h3><p><b>注記：</b>EUの指令は、放送局に独立制作の欧州作品を一定以上流すよう求めつつ、「独立」の定義は加盟国に任せています（前文は所有関係・同じ放送局への納品の量・二次利用の権利の所有を目安に挙げる）。ドイツは基準日（2026年11月）時点で法案の段階です。主張IDのない欄の出典は、各国の法令（英：SI 2025/1235、独：Drucksache 21/7820、西：Ley 13/2022、伊：TUSMA）です。</p><p><b>読み取りの補足：</b>「守る」国の多くは、配信事業者や放送局に課す義務の一部を、発注側から独立した制作会社の作品に充てさせ、その作品の権利を発注側が持てる期間に上限を置いています。期限が過ぎれば、権利は制作会社に戻ります。</p><details><summary>主張ID</summary><ul><li>フランス：A-FR-09・10、A-FR-09・10、A-FR-11、A-FR-04</li><li>ドイツ：D-DE-02、D-DE-03、D-DE-01・02</li><li>スペイン：D-ES-02・05、D-ES-03・05</li><li>イタリア：D-IT-02、D-IT-01</li><li>英国：D-UK-06・14、D-UK-05、D-UK-05・06</li><li>カナダ：D-CA-11、D-CA-11・13、D-CA-11</li><li>米国：D-US-01、D-US-02</li><li>日本：E-JP-27・28、E-JP-27</li></ul></details></div>
+    <div id="src-rights-japan" class="srcitem"><h3>日本：権利の譲渡と、二次利用の窓口（制作会社と放送局の回答）</h3><p><b>注記：</b>①は1つを選ぶ設問（制作会社146社・放送局159社、印字p.26）。「譲渡等」には共同保有・一部の支分権の譲渡を含む。②の協議は1つを選ぶ設問（29社。印字p.27）、②の対価は複数回答（制作会社29社、延べ30件。印字p.28）。④の29.5%は窓口業務を行った放送局146社への複数回答の設問（印字p.32）の1選択肢。③の参考（公正取引委員会、2015年）は、あらかじめ定めていた著作権に関する取引条件を聞いた複数回答の設問で、回答したテレビ局等281者に対する割合（報告書の表1-2、p.14・p.50）。</p><p><b>注記：</b>窓口の決まり方は複数回答（制作会社146社、印字p.30）。7つの選択肢の延べ件数は165件で、回答した146社を上回ります。各割合は146社に対する値で、足し合わせることはできません（主張ID E-JP-35）。</p><p><b>注記：</b>制作会社146社のうち19.9%（29社）。同じ問いに「あった」と答えた放送局は2.5%（159社中4社）（主張ID E-JP-32）</p><p><b>注記：</b>主張ID E-JP-33・34</p><p><b>注記：</b>公正取引委員会『テレビ番組制作の取引に関する実態調査報告書』（2015年7月）（主張ID E-JP-39）</p><p><b>注記：</b>出典：総務省『放送コンテンツの製作取引適正化に関するガイドライン』（第9版、2025年12月25日公表。初版は2009年）、同『令和6年度放送コンテンツ製作取引実態調査結果』（2025年5月30日）（主張ID E-JP-26・31・35）</p><details><summary>主張ID</summary><ul><li>その他の欄：E-JP-36、E-JP-30</li></ul></details></div>
+    <div id="src-quota" class="srcitem"><h3>自国・地域の作品に充てさせる比率（配信のカタログ・地上波の放送・映画館）</h3><p><b>注記：</b>2026年12月3日の改訂で、メディアごとの区切りに組み替え、各区切りに9か国を並べました。グラフには9か国すべてを載せ、数字の定めがない国は「定めなし」と文字で示しています（ドイツの放送は努力規定で数字がありません）。韓国の放送は、地上波の総合編成局の比率です。イタリアの放送の「うちイタリア語」は、欧州作品の過半（50%）に半分・3分の1を掛けた目安です（主張ID D-IT-06）。条文と対象の詳細は、各区切りの表（折りたたみ）にあります。カナダの放送は、夜の時間帯（18〜24時）の比率です。英国の放送は「実行可能な範囲で」と定める指針です。映画館の比率の分母は、スペインは上映回数、韓国は上映日数です。カナダはケベック州法を未収集です。</p><details><summary>主張ID</summary><ul><li>配信のカタログ・フランス：A-FR-13・41</li><li>配信のカタログ・スペイン：D-ES-06</li><li>配信のカタログ・イタリア：D-IT-04</li><li>配信のカタログ・ドイツ：D-DE-06</li><li>配信のカタログ・英国：D-UK-15</li><li>配信のカタログ・カナダ：D-CA-14</li><li>配信のカタログ・米国：D-US-06</li><li>配信のカタログ・韓国：C-KR-01</li><li>地上波の放送・フランス：A-FR-40</li><li>地上波の放送・スペイン：D-ES-07</li><li>地上波の放送・イタリア：D-IT-06（1998年の法律：D-IT-03）</li><li>地上波の放送・ドイツ：D-DE-08</li><li>地上波の放送・英国：D-UK-16</li><li>地上波の放送・カナダ：D-CA-16</li><li>地上波の放送・米国：D-US-06</li><li>地上波の放送・韓国：C-KR-15・16</li><li>映画館・フランス：A-FR-42</li><li>映画館・スペイン：D-ES-08</li><li>映画館・イタリア：D-IT-07</li><li>映画館・ドイツ：D-DE-09</li><li>映画館・英国：D-UK-17</li><li>映画館・カナダ：D-CA-17</li><li>映画館・米国：D-US-06</li><li>映画館・韓国：C-KR-10・11・12</li><li>映画館・日本：E-JP-08・09・24</li></ul></details></div>
+    <div id="src-prominence" class="srcitem"><h3>テレビ画面での表示優先：各国の制度の比較</h3><p><b>注記：</b>「サービスの中」の表示優先（配信サービスのトップ画面・おすすめ・検索で欧州作品などを目立たせる）は、フランスがフランスの管轄の配信事業者に手段を例示して求めています（国外に拠点を置く事業者には及びません）（主張ID A-FR-14）。</p><p><b>読み取りの補足：</b>配信には時間の枠がないため、露出の焦点は「どれだけ流すか」から「どこに表示するか」に移っています。テレビやストリーミング端末のホーム画面、リモコンのボタンなどで、公共放送などのサービスを目立たせる制度（プロミネンス）を比べました。</p><details><summary>主張ID</summary><ul><li>フランス：A-FR-18・24、A-FR-21、A-FR-18・19、A-FR-22・23・24</li><li>英国：D-UK-01・02・04、D-UK-04、D-UK-08・09、D-UK-04</li><li>ドイツ：D-DE-07、D-DE-07、D-DE-07、D-DE-07</li><li>イタリア：D-IT-05、D-IT-05、D-IT-05、D-IT-05</li><li>カナダ：D-CA-05・14、D-CA-14、D-CA-14</li><li>日本：E-JP-40・42・11、E-JP-40、E-JP-40、E-JP-40・41</li></ul></details></div>
+    <div id="src-japan-timeline" class="srcitem"><h3>日本が「守る」道具を検討した年表と、その結末（1925〜2026年）</h3><p><b>読み取りの補足：</b>国会の会議録と政府の文書から、日本が映画・放送・配信で国の関与を検討した出来事を並べました。帯の色は出来事の性格を示します。項目を押すと、根拠（主張ID）が出ます。</p><details><summary>主張ID</summary><ul><li>1925 映画の検閲を全国統一：E-JP-63</li><li>1926 日本放送協会を設立：E-JP-69</li><li>1939 映画法：E-JP-64、E-JP-65</li><li>1945 総司令部が統制の撤廃を指令：E-JP-66、E-JP-67</li><li>1949 業界の自主規制（旧映倫）：E-JP-68</li><li>1950 放送法（自律）：E-JP-70、E-JP-71、E-JP-73</li><li>1950 映画産業振興決議（外国映画は外貨割当で輸入）：E-JP-22、E-JP-23</li><li>1956 「映画法」の報道に警戒：E-JP-72</li><li>1962 業界が補助金を辞退し、減税へ：E-JP-02、E-JP-03</li><li>1963 上映枠を審議会で検討：E-JP-04、E-JP-05</li><li>1964 上映枠の結論が出ない：E-JP-55</li><li>1965 上映枠の法案を見送り、申し合わせへ：E-JP-06、E-JP-07、E-JP-08、E-JP-09、E-JP-25</li><li>1966 輸出振興の製作融資：E-JP-10</li><li>1970 英国の制度を国会で紹介：E-JP-61</li><li>1994 文化庁報告がCNCを紹介：E-JP-44、E-JP-45、E-JP-46</li><li>1997 EUの独立制作支援を国会で説明：E-JP-58、E-JP-59</li><li>2003 懇談会「自律的な創造サイクル」：E-JP-47、E-JP-48、E-JP-49</li><li>2004 コンテンツ促進法（事業者の自律的発展）：E-JP-50、E-JP-51、E-JP-56、E-JP-57</li><li>2004 上映枠は「極端な措置」：E-JP-24</li><li>2005 文化多様性条約に賛成、締結はせず：E-JP-52、E-JP-53、E-JP-62</li><li>2024 業界が振興機関の検討を要望：E-JP-54</li><li>2026 表示の優先は「議論している段階」：E-JP-11、E-JP-42</li><li>2026 戦略2026：財政支援を選ぶ：E-JP-19、E-JP-20、E-JP-12、E-JP-60</li></ul></details></div>
+    <div id="src-japan-prewar" class="srcitem"><h3>戦前・戦時の統制と、戦後の転換（映画と放送）</h3><p><b>注記：</b>戦後の国会で、上映枠そのものを戦時の統制と結びつけた発言は見つかっていません（「クォータ 統制 映画」などの検索は0件）。上映枠が前に進まなかった背景に戦時の記憶があったという見方は、筆者の見立てです。</p><p><b>読み取りの補足：</b>外国映画の比率の管理や上映の命令は、日本では戦時の映画法の中で、検閲や事業の許可と一緒に生まれました。戦後は、その権限が取り除かれ、業界の自律に委ねるところから出発しています。</p><details><summary>主張ID</summary><ul><li>映画：E-JP-63、E-JP-64、E-JP-65、E-JP-66、E-JP-67、E-JP-68、E-JP-72</li><li>放送：E-JP-69、E-JP-70・73、E-JP-71、E-JP-73</li></ul></details></div>
+    <div id="src-japan-reach" class="srcitem"><h3>日本が検討した「守る」道具と、その到達点</h3><p><b>注記：</b>いずれも、事業者に義務を課すのではなく、事業者が自ら動くことを国が後押しする道具です（筆者の整理）。</p><p><b>読み取りの補足：</b>海外の仕組みを知ったうえで、どこまで進め、何に置き換えたか。濃い色ほど先の段階まで進んだことを示します。</p><details><summary>主張ID</summary><ul><li>上映枠（映画館）：E-JP-04、E-JP-06、E-JP-08、E-JP-24</li><li>入場料などの税を作品に還元（CNC型）：E-JP-02、E-JP-03、E-JP-44、E-JP-54</li><li>放送の外部発注の比率：E-JP-58、E-JP-59</li><li>配信事業者への投資義務・拠出：E-JP-12、E-JP-16、E-JP-18、E-JP-60</li><li>テレビ画面での表示の優先：E-JP-11、E-JP-40、E-JP-42</li><li>文化多様性条約：E-JP-52、E-JP-53、E-JP-62</li></ul></details></div>
+    <div id="src-japan-convention" class="srcitem"><h3>文化多様性条約の締結状況（主要国）</h3><p><b>注記：</b>2010年に日本ユネスコ国内委員会が締結に向けた取り組みを建議しました（主張ID E-JP-52）。2013年に外務省は、締結していない理由として、文化を守る措置を「無制限」に取れる書き方になっていること、ほかの協定との優劣の関係があいまいなことなどを挙げています（主張ID E-JP-62）。締結年は主張ID E-JP-53（2026年10月時点）。</p><p><b>読み取りの補足：</b>「文化的表現の多様性の保護及び促進に関する条約」は、2005年10月のユネスコ総会で、日本を含む148か国の賛成で採択されました。各国が自国の文化政策を取る正当性を確認する条約です。</p></div>
+    <div id="src-broadcaster-funding" class="srcitem"><h3>キー局5社の番組制作費の推移と、政府全体の支援額</h3><p><b>注記：</b>各社の単体の開示値（印字値）で、開示の名称と範囲は各社で異なります。日本テレビ「番組制作費」（日本テレビ放送網）、TBS「テレビ番組原価（制作費）」、テレビ朝日「番組制作費（地上波）」、テレビ東京「放送コンテンツ制作費（番組制作費）」、フジテレビ「番組制作費」（フジテレビジョン単体。自社制作番組と購入番組の直接費）。地方局とNHKは含みません。百万円単位の開示値を100で割り、億円で表示しています。</p><p><b>注記：</b>フジテレビの2014年3月期は億円単位の印字（983億円）。テレビ朝日の2022年3月期は74,740百万円を採用（別の資料に75,190百万円）。データの正本は analysis_Claude\番組制作費_5局_2014-2026_v1.0.csv。589億円は経済産業省『エンタメ・クリエイティブ産業戦略2026』（主張ID E-JP-19）。</p><p><b>注記：</b>第5回の本文で触れる、在京キー局5社の放送の売上（地上波・BS・ラジオ）の減少（1,414億円）とコンテンツ・IPの収入の増加（1,331億円）は、本マガジン「民放キー局『10年通信簿』」（2026年10月13日）とそのダッシュボード（TV-Shift 2035）の値で、2015年3月期から2024年3月期の差です（「放送」は同ダッシュボードの定義で地上波＋BS＋ラジオ。地上波の広告だけの値ではありません）。番組制作費の減少（約519億円）は、同じ期間の2015年3月期（4,187億円）から2024年3月期（3,668億円）の差を、百万円単位の開示値から計算しました（418,712−366,843＝51,869百万円）。2015年3月期は13年間で制作費が最も多かった年です（主張ID E-JP-80）。</p></div>
+    <div id="src-uk-indie" class="srcitem"><h3>英国の独立制作会社の売上の推移</h3><p><b>注記：</b>Pactの調査（Oliver &amp; Ohlbaum Associatesが実施）による、英国の独立制作会社のテレビ番組の売上の合計（国内・海外、制作の受託と権利の収入を含む）。2022年は39.44億ポンド（Pact Census 2023、2023年9月12日）、2024年は36.6億ポンド（Census 2025、2025年9月10日）、2025年は38.1億ポンド（Census 2026）。2023年の36.1億ポンドはCensus 2024の公表資料。調査の版ごとに前年の値が改訂されるため、年ごとの差は各年の公表値から計算していません。導入時の約8.5億ポンドはPactの解説ページ「Supporting Growth」。調査の本文は会員限定のため、公表資料（プレスリリース）で確認しています。2022年（Census 2023、BR-U6）と2023年（Census 2024、BR-U5）の公表資料は sources_Antigravity\REVIEW_Antigravity\ に保存。二次利用の収入の「過去最高の水準に戻った」は、Census 2025の公表資料の見出し「Secondary rights revenue returned to highest ever level」によります。英国議会へのPactの補足意見書（written evidence 132065）は、2026年12月5日に議会の公式ページで閲覧しました（2022年は£3.9bn）。最初の取得時はHTTP 403で、プロジェクトには保存していません。保存しているのは、同じ調査の数字を引用したBectuの意見書（125612、参考）です。</p><p><b>注記：</b>円への換算は、三井住友銀行の公表仲値（英ポンド）の月中平均を年で平均した相場：2004年198.29円、2022年161.95円、2024年193.69円、2025年197.26円。導入時は2004年の相場で換算しました。</p><p>原本：sources_Antigravity\BROADCASTER_Antigravity\（UK_PACT_*）。主張ID D-UK-18・19・20</p></div>
+    <div id="src-entry" class="srcitem"><h3>テレビ画面の入口：視聴時間、TVerの利用、配信広告</h3><p><b>注記：</b>視聴時間はREVISIO「コネクテッドTV白書2026」発表資料（2026年3月6日）の図「テレビデバイスで1日あたり何分利用されているか（分/日、世帯テレビオン）」。実測データ：REVISIO調査パネルにおけるCTV視聴世帯の平均利用時間（集計期間2025年1月1日〜12月31日）。TVerの4,460万は月間ユニークブラウザ数（TVerプレスリリース、2026年1月9日）。配信の広告費は電通「2025年 日本の広告費」の「テレビメディア関連動画広告費」（2023年443億円、2024年653億円、2025年805億円）。比率はそれを「インターネット広告媒体費」（26,870億円、29,611億円、33,093億円）で割った値（1.65%、2.21%、2.43%）。テレビメディア関連動画広告費はインターネット広告媒体費の内数です。</p><p>原本：sources_Antigravity\BROADCASTER_Antigravity\（JP_REVISIO_*、JP_TVER_*、JP_DENTSU_*）。主張ID E-JP-74・75・76</p></div>
+    <div id="src-japan-budget" class="srcitem"><h3>財政支援の比較と、日本の予算の拡大</h3><p><b>注記：</b>日本の白の点線は拡大前。経産省分（102→356億円）はグラフから外し、注記に記しました。増加分（政府全体337億円、経産省分254億円）は拡大後から拡大前を引いた値です。経産省は、日本の支援が100〜200億円程度で推移してきたと記しています（主張ID E-JP-19・20）</p><p><b>注記：</b>経産省の整理。フランスの額には、配信事業者の投資義務は含まれません（主張ID E-JP-20）</p><p><b>注記：</b>同戦略は、第2回で見た「配信事業者に売上の一定割合を投資させる」手段には触れていません。国会の会議録（1947年5月〜2026年11月25日）を、配信事業者の制作投資や拠出、投資義務、クォータに関する語の組み合わせで検索した範囲では、該当する発言は0件でした（主張ID E-JP-12・60）。一方、2024年7月には10団体が、映画の包括的な振興機関の設置の検討を求める要望書を内閣府に提出しています（主張ID E-JP-54）。</p><p><b>読み取りの補足：</b>経済産業省『エンタメ・クリエイティブ産業戦略2026』（2026年8月）は、諸外国の政策を「外国コンテンツの総量規制」と「自国コンテンツへのインセンティブ」の2つに整理し、日本は後者（財政支援）を選びました。</p></div>
+  </div>
+  <div class="card prose">
+    <h2>補足・出典</h2>
+    <h3>3つの手段の定義</h3>
+    <table>
+      <tr><th>手段</th><th>含めるもの</th></tr>
+      <tr><td>お金</td><td>映画・放送・配信への課税と、その財源による支援。事業者への制作投資・拠出の義務。政府の補助・融資・税額控除</td></tr>
+      <tr><td>露出</td><td>国内作品が観客の目に触れる量を確保する手段。映画館の上映枠、放送の作品比率、配信カタログの作品比率、CTVやテレビ画面での表示優先（プロミネンス）</td></tr>
+      <tr><td>権利</td><td>独立制作会社が作品の権利を持ち続けるための条件。権利期間の上限、権利の回帰、番組権益の制限</td></tr>
+    </table>
+    <h3>到達段階</h3>
+    <ul>
+      <li>S1 海外事例の紹介 → S2 提言・決議 → S3 審議会・検討会の議題 → S4 政府方針 → S5 法案 → S6 成立・決定 → S7 施行 → S8 適用（実績あり）。図②では、S7とS8を「施行」としてまとめています。</li>
+    </ul>
+    <h3>出典</h3>
+    <ul>
+      <li>フランス：Légifrance（Décret n° 2021-793、Décret n° 90-66、Loi n° 86-1067ほか）、Arcom（年次の投資総括、各年度のDonnées quantitatives 2021〜2025、Chiffres clés 2022〜2025、ArcomとCNCの『Étude relative à la mise en œuvre du décret SMAD』2024年11月、Disney+協定改定の発表）、CNC「Les dates-clés du CNC」、国連条約集 第84巻 No.1126（1946年5月28日の仏米了解）</li>
+      <li>イタリア：AGCOM『Relazione annuale 2026』§2.3.4、同『Appendice statistica』表A2.33（配信事業者の欧州作品への投資、2024年）</li>
+      <li>スペイン：CNMC『FOE/DTSA/012/25/NETFLIX』（2025年12月1日、Netflixの2024年の事前出資義務の審査）。各国のNetflix現地法人の売上：英国はCompanies Houseの決算、スペイン・イタリアは商業登記所の決算を報じた記事（Europa Press、ItaliaOggi）</li>
+      <li>EU：AVMS指令（2018/1808）、欧州委員会の意見募集と計画文書</li>
+      <li>英国：Media Act 2024、Communications Act 2003、Ofcom（指定に関する最終報告 2025年12月16日、実務規範の最終版 2026年11月26日）、指定規則（2026年7月1日施行）、下院委員会報告と政府回答</li>
+      <li>ドイツ：連邦議会資料（MedienInvestVG法案）／スペイン：BOE（Ley 13/2022、実施規則）／イタリア：TUSMA（D.Lgs. 50/2024による改正）</li>
+      <li>米国：FCC規則（Fin-Syn・PTAR）、カリフォルニア州の税額控除／カナダ：Online Streaming Act、CRTC決定（2024-121、2026-95・96）、連邦控訴裁判所の記録</li>
+      <li>韓国：電気通信事業法、放送通信発展基本法、ソウル行政法院 判決（2023구합83509）、Netflix Services Korea 監査報告書（DART）</li>
+      <li>日本：国会会議録検索システム（帝国議会会議録を含む）、衆議院 質問主意書・答弁書、官報（映画法・映画法廃止法律・放送法）、総司令部指令 SCAPIN-146、映倫の沿革、文化審議会 文化多様性に関する作業部会報告（2004年）、文化庁 映画振興に関する懇談会 提言（2003年）、コンテンツ促進法、日本ユネスコ国内委員会の建議（2010年）・議事録（2013年）、総務省『放送コンテンツの製作取引適正化に関するガイドライン』（第9版）・『令和6年度放送コンテンツ製作取引実態調査』・放送制度の検討会 取りまとめ（第4次）、公正取引委員会『テレビ番組制作の取引に関する実態調査報告書』（2015年）、経済産業省『エンタメ・クリエイティブ産業戦略』（2025・2026年）</li>
+      <li>Netflix：Netflix Services France SAS 決算書（INPI）、Netflix, Inc. Form 10-K（2024・2025年度）、2025年第4四半期 株主書簡</li>
+    </ul>
+    <h3>注意</h3>
+    <ul>
+      <li>Arcomの数値には、規制当局の「認定額」と、事業者の「申告額（déclarés）」があります。図③と数値カードの5.25億€は認定額、Netflixの3.08億€は申告額です。</li>
+      <li>Netflix現地法人の決算は、各国の会計基準・決算期のままです。金額は通貨が異なるため、比率で比べています。</li>
+      <li>年表の「強化・後退・取引・中立」は、作品の保護・支援の向きによる分析上の分類です。</li>
+      <li>各項目は主張一覧（主張ID）で一次資料の該当箇所にたどれます。</li>
+    </ul>
+    <h3>ライセンス</h3>
+    <ul>
+      <li><b>コード</b>（HTML / CSS / JavaScript）：MIT License</li>
+      <li><b>コンテンツ</b>（文章・図・データの整理）：CC BY 4.0（出典の各資料の権利はそれぞれの権利者に帰属します）</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="app-footer">
+  <div class="footer-container">
+    <p class="footer-title">SCREEN POLICY MAP「映像文化保護の世界地図 1946→2026」お金・露出・権利で比べる各国の政策のダッシュボード</p>
+    <p class="footer-sub">企画・分析・データ設計：Naohisa Hashimoto（Media Architect）</p>
+    <p id="footer-line">© 2026 Naohisa Hashimoto’S Update date:2026/12/02</p>
+  </div>
+</footer>
+<div class="tip" id="tip"></div>
+<script>
+const DATA={"E": [["JP", "1950-04", "m", "決議", "up", "映画産業振興決議", "衆院が全会一致で可決。決議文は振興策の確立を求めるのみで、外国映画の輸入制限には触れない", "E-JP-22"], ["JP", "1950-07", "e", "占領", "nt", "輸入はGHQの許可制", "外国映画の輸入・上映には総司令部の許可が必要。7月から外貨割当制", "E-JP-23"], ["JP", "1958-04", "e", "方針", "nt", "欧州映画も輸入可に", "外貨割当で米国映画だけを買う仕組みを改め「米国映画偏重」を是正", "E-JP-01"], ["JP", "1962-03", "m", "検討", "dn", "業界が補助金を辞退", "入場税審議で、業界は「国の干渉の端緒」として補助金を望まず、減税を求めた", "E-JP-02;E-JP-03"], ["JP", "1963-12", "e", "検討", "up", "上映枠を審議会で検討", "通産省が輸入自由化に備え、スクリーン・クォータを最大の論点に", "E-JP-04;E-JP-05"], ["JP", "1965-05", "e", "見送り", "dn", "上映枠法案を見送り", "法案を準備したが提出せず、行政指導と業界の申し合わせ（ロードショー館で邦画を年40日程度）に置き換えた。国会では「外国映画専門館22館が6月1日から」との報道が紹介された", "E-JP-06;E-JP-07;E-JP-08;E-JP-09;E-JP-25"], ["JP", "1966", "m", "実施", "up", "輸出振興の製作融資", "保護ではなく輸出支援の融資制度", "E-JP-10"], ["JP", "2004-09", "e", "報告", "dn", "上映枠を「極端な措置」と否定", "文化審議会の作業部会報告。人材育成・補助金・税制による環境整備を望ましいとした", "E-JP-24"], ["JP", "2025-06", "m", "戦略", "up", "経産省 海外売上20兆円", "2033年目標。仏CNCや配信への投資義務への言及はない", "E-JP-13;E-JP-16;E-JP-18"], ["JP", "2026-04", "e", "検討", "up", "総務省 CTVプロミネンスを検討", "国会答弁で「議論している段階」。効果のデータ不足と表示方法を課題に", "E-JP-11"], ["JP", "2026-08", "m", "戦略", "up", "経産省 戦略2026で予算拡大", "「総量規制」でなく「インセンティブ」を選択。政府全体で252億→589億円", "E-JP-19;E-JP-20"], ["FR", "1946-05", "e", "実施", "mx", "ブルム＝バーンズ協定", "米国映画の輸入制限を撤廃する代わりに、仏映画の上映枠（四半期4週以内）を確保", "A-FR-35"], ["FR", "1946-10", "o", "実施", "up", "CNC創設", "映画館の復旧と制作支援を担う機関", "A-FR-36"], ["FR", "1948", "m", "実施", "up", "チケット課税で自動支援", "国内の映画チケットに10.9%を課し、制作・興行に還流", "A-FR-37"], ["FR", "1959-06", "m", "実施", "up", "興行収入前貸の創設", "独創性・質で選ぶ選択的支援", "A-FR-38"], ["FR", "1984", "m", "実施", "up", "支援をテレビ番組に拡張", "COSIP・SOFICAを設置。1986年からCNCが番組支援", "A-FR-39"], ["FR", "1990-01", "e", "実施", "up", "放送の作品比率", "地上波にEC作品60%・フランス語原作50%。視聴の多い時間帯への適用は1992年1月から", "A-FR-40"], ["FR", "2021-07", "m", "実施", "up", "SMAD政令", "国外の配信にも、前年度のフランスでの純売上の20〜25%を、欧州またはフランス語の作品に投じさせる。原則85%以上はフランス語の作品に", "A-FR-01;A-FR-04;A-FR-07;A-FR-15;A-FR-17"], ["FR", "2021-07", "r", "実施", "up", "独立制作の権利条件", "映画は独占12か月以内、映像作品は72か月（独占36か月）以内", "A-FR-09;A-FR-10"], ["FR", "2025-02", "e", "協定", "nt", "メディア・クロノロジー協定", "配信は劇場公開から原則17か月後。条件次第で短縮", "A-FR-31"], ["FR", "2025-09", "m", "協定", "mx", "Disney+協定改定", "率を25%に上げ3年で最低2.05億€。代わりに配信を公開9か月後に前倒し", "B-FR-10"], ["FR", "2025", "m", "実績", "nt", "Netflix申告額", "映像2.50億€・映画0.58億€で配信最大", "B-FR-05"], ["FR", "2026", "m", "係争", "dn", "配信3社が国務院に提訴", "新しい規則をめぐる係争（報道）", "B-FR-07"], ["EU", "2018-11", "e", "実施", "up", "AVMS指令改正", "配信カタログの30%を欧州作品に。国外事業者への拠出の賦課も容認", "D-EU-01;D-EU-02;D-EU-03"], ["EU", "2026", "e", "検討", "up", "指令見直し", "意見募集を実施。仏独など6か国以上が表示優先の拘束的ルールを主張。改正案は未公表", "D-EU-08;D-EU-10"], ["UK", "2024-05", "e", "成立", "up", "Media Act 2024", "CTV上の公共放送アプリの表示優先制度を創設", "D-UK-01"], ["UK", "2025-07", "m", "否定", "dn", "配信5%課金を政府が拒否", "下院委員会の勧告に対し、対内投資の重要性を理由に導入せず", "D-UK-07;D-UK-12"], ["UK", "2026-07", "e", "施行", "up", "15のCTVプラットフォームを指定", "英国内で70万台以上使われるテレビのプラットフォームが対象", "D-UK-02;D-UK-08;D-UK-09"], ["UK", "2026-11", "e", "施行", "up", "Ofcomが実務規範の最終版を公表", "アプリ一覧・トップ画面・検索で、公共放送の配信アプリと番組を目立たせる", "D-UK-04"], ["DE", "2026-09", "m", "法案", "up", "配信の8%投資義務法案", "前々年の独売上の8%。独立制作の権利は最長7年で制作会社に戻る", "D-DE-01;D-DE-02;D-DE-03"], ["ES", "2022-07", "m", "実施", "up", "配信にも5%事前出資", "視聴覚法で、国外に拠点を置く配信事業者も欧州作品の事前出資の対象に（2023年から、前年の収入をもとに）", "D-ES-05"], ["ES", "2026-11", "m", "実施規則", "up", "事前出資の細則を改定", "実施規則を公布。新しい細則は2028年1月から適用（義務自体は2022年の法律で施行済み）", "D-ES-01;D-ES-03"], ["IT", "2024", "m", "実施", "up", "配信の16%投資義務", "伊国内の純収入の16%を独立制作の欧州作品に", "D-IT-01;D-IT-02"], ["US", "1970", "r", "実施", "up", "Fin-Syn・PTAR", "ネットワークの番組権益と配給を制限", "D-US-01"], ["US", "1995", "r", "廃止", "dn", "Fin-Syn・PTARを廃止", "規制緩和で番組権益の制限を撤廃", "D-US-02;D-US-03"], ["US", "2025-07", "m", "実施", "up", "州の税額控除を拡大", "カリフォルニア州が上限を3.3億→7.5億ドルに", "D-US-04"], ["CA", "2023-04", "m", "成立", "up", "Online Streaming Act", "配信事業者を放送制度に取り込む", "D-CA-00"], ["CA", "2024-06", "m", "決定", "up", "配信に5%の基礎拠出", "CRTC決定。配信事業者が提訴し支払いは停止", "D-CA-01;D-CA-03"], ["CA", "2026-05", "m", "決定", "mx", "番組支出の再設計", "大規模配信は15%へ、民間放送は30〜45%から25%にそろえる方針（各社の条件は今後の手続きで）", "D-CA-04;D-CA-10"], ["CA", "2026-06", "m", "表明", "mx", "政府が政策指令の見直しを表明", "6月3日、政府がCRTCに新たな政策指令を出すことと、音声・映像分野への6億カナダドルの拠出を表明した", "D-CA-06"], ["CA", "2026-07", "m", "撤回方針", "mx", "基礎拠出を政府資金に置き換える意向", "7月17日、司法長官側が裁判所への書簡で、対象収入の15%の支出義務のうち、対象収入の5%に当たる基礎拠出を撤回し政府資金で代替する意向を示した。残りの支出義務は撤回の対象外。米MPAと駐加米国大使が撤回を要求した後の転換", "D-CA-04;D-CA-07;D-CA-15"], ["KR", "2025-10", "o", "実施", "nt", "放送メディア通信委員会", "規制機関の再編。OTTは付加通信役務で拠出の対象外", "C-KR-01;C-KR-02;C-KR-03"], ["KR", "2026-04", "m", "判決", "mx", "Netflix税務訴訟の一審", "源泉徴収処分は取消、キャッシュ装置の法人税は維持", "C-KR-08"], ["KR", "1985-07", "e", "実施", "up", "国産映画の上映義務を法定化", "年間上映日数の5分の2以上（365日なら146日）。未達なら営業停止も", "C-KR-09;C-KR-12"], ["KR", "2006-07", "e", "実施", "dn", "上映義務を半減", "年間上映日数の5分の2以上から5分の1以上へ（施行令改正）", "C-KR-10;C-KR-13"], ["KR", "2007", "e", "協定", "mx", "米韓FTAに上映義務を登録", "年73日の上映義務を、協定上の既存措置（附属書I）として登録", "C-KR-11"], ["UK", "1990-11", "r", "実施", "up", "独立制作25%を義務化", "1990年放送法で、地上波民放に対象番組時間の25%以上を独立制作に", "D-UK-13"], ["UK", "2025-10", "r", "実施", "up", "独立制作比率の更新", "公共放送は25%を維持、Channel 4は2026年から35%に引き上げ", "D-UK-14"], ["ES", "1999-06", "m", "実施", "up", "テレビ局に収入5%の出資義務", "欧州の映画・テレビ映画の制作資金に充てる義務を新設", "D-ES-04"], ["KR", "2024-07", "m", "法案", "up", "OTTに基金分担金を課す法案", "議員10人が提出。前年売上の1%以内。審議状況は未確認", "C-KR-14"], ["IT", "1998-04", "e", "実施", "up", "放送の欧州作品比率と投資", "欧州作品に放送時間の半分超、独立制作に10%以上、広告収入の10%以上を欧州作品に", "D-IT-03"], ["DE", "1967-12", "m", "実施", "up", "映画助成法と映画拠出金", "入場券1枚0.10マルクを映画助成機関へ。制作者・映画館を支援", "D-DE-05"]], "C": {"JP": "日本", "FR": "フランス", "EU": "EU（加盟国共通の枠組み）", "UK": "英国", "DE": "ドイツ", "ES": "スペイン", "IT": "イタリア", "US": "米国", "CA": "カナダ", "KR": "韓国"}, "yrs": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "smad": [19.0, 22.0, 26.0, 30.0, 31.0, 27.0, 23.0, 21.0, 186.0, 345.0, 337.0, 397.0, 525.0], "lin": [1267.0, 1247.0, 1249.0, 1244.0, 1234.0, 1207.0, 1215.0, 1214.0, 1221.0, 1237.0, 1250.0, 1213.0, 1118.0], "NF": [{"label": "仏 2021", "fee": 84.8, "mk": 0.0, "op": 1.9, "oth": 13.2, "rev": "1184.346", "unit": "百万ユーロ"}, {"label": "仏 2022", "fee": 84.6, "mk": 0.0, "op": 1.9, "oth": 13.4, "rev": "1335.901", "unit": "百万ユーロ"}, {"label": "仏 2023", "fee": 84.6, "mk": 0.0, "op": 2.1, "oth": 13.4, "rev": "1440.528", "unit": "百万ユーロ"}, {"label": "仏 2024", "fee": 85.3, "mk": 0.0, "op": 2.1, "oth": 12.7, "rev": "1639.664", "unit": "百万ユーロ"}, {"label": "英 2023", "fee": 87.4, "mk": 4.1, "op": 3.2, "oth": 5.2, "rev": "1665.266", "unit": "百万ポンド"}, {"label": "英 2024", "fee": 87.8, "mk": 4.2, "op": 2.3, "oth": 5.7, "rev": "1849.599", "unit": "百万ポンド"}, {"label": "英 2025", "fee": 87.4, "mk": 4.3, "op": 2.2, "oth": 6.1, "rev": "2055.781", "unit": "百万ポンド"}, {"label": "韓 2020", "fee": 77.1, "mk": 8.5, "op": 2.1, "oth": 12.2, "rev": "4154.5", "unit": "億ウォン"}, {"label": "韓 2021", "fee": 81.0, "mk": 7.5, "op": 2.7, "oth": 8.8, "rev": "6316.8", "unit": "億ウォン"}, {"label": "韓 2022", "fee": 84.2, "mk": 6.7, "op": 1.8, "oth": 7.3, "rev": "7732.8", "unit": "億ウォン"}, {"label": "韓 2023", "fee": 80.7, "mk": 10.0, "op": 1.5, "oth": 7.9, "rev": "8233.4", "unit": "億ウォン"}, {"label": "韓 2024", "fee": 81.4, "mk": 8.8, "op": 1.9, "oth": 7.8, "rev": "8996.7", "unit": "億ウォン"}, {"label": "韓 2025", "fee": 81.0, "mk": 8.3, "op": 1.9, "oth": 8.7, "rev": "10542.0", "unit": "億ウォン"}], "MX": [["フランス", ["S8", "配信に前年度の仏純売上の20〜25%を、欧州またはフランス語の作品に投資（原則85%以上はフランス語作品。国外に拠点を置く事業者も対象）", "A-FR-01〜04・07"], ["S8", "カタログに欧州60%・仏語40%（フランスの管轄の事業者）。テレビ画面で無料局を優先表示（国内で売られる画面が対象）", "A-FR-13・14・18〜24・41"], ["S8", "独立制作は映画の独占12か月、映像作品72か月以内", "A-FR-09・10"]], ["イタリア", ["S7", "配信に伊国内純収入の16%を投資（国外に拠点を置く事業者も対象）", "D-IT-01・02"], ["S7", "配信カタログの30%以上を欧州作品（イタリアの管轄の事業者）。テレビ画面の表示優先は2026年4月に対象リストを決定、12か月後に適用", "D-IT-04・05"], ["S7", "投資義務の70%を、独立制作会社のイタリア語の作品に", "D-IT-02"]], ["スペイン", ["S8", "配信に5%の事前出資（2022年の視聴覚法。国外に拠点を置く事業者も対象で、当局が2024年分を審査済み。新しい細則は2028年から）", "D-ES-01〜03・05、B-ES-01"], ["S7", "配信カタログの30%以上を欧州作品、うち半分以上をスペイン語・自治州の公用語の作品に（スペインの管轄の事業者）", "D-ES-06"], ["S7", "義務額の70%以上を、スペイン語などの独立制作に（収入1,000万ユーロ以上）", "D-ES-02・05"]], ["ドイツ", ["S5", "配信に前々年の独売上の8%（法案審議中）", "D-DE-01・02・04"], ["S8", "配信カタログの30%以上を欧州作品（ドイツの事業者）。テレビ画面などで公共放送と指定された民間サービスを見つけやすくする義務（2020年〜、ドイツ向けの画面なら拠点を問わない）", "D-DE-06・07"], ["S5", "独立制作の権利は最長7年で制作会社に戻る（法案）", "D-DE-03"]], ["英国", ["NO", "なし。5%課金の勧告を政府が拒否（2025年）", "D-UK-07・12"], ["S7", "配信カタログの30%以上を欧州作品（英国の事業者）。15のCTVプラットフォームを指定し、2026年11月26日に実務規範の最終版を公表", "D-UK-01〜04・15"], ["S8", "公共放送に独立制作25%（Channel 4は2026年から35%）と委託条件", "D-UK-05・06・13・14"]], ["カナダ", ["S6", "配信の支出（対象収入の15%）を決定。そのうち対象収入の5%に当たる基礎拠出は政府資金に置き換える方針（残りの支出義務は維持）", "D-CA-04・06〜08"], ["S6", "カナダ作品の発見可能性の枠組み（事業者別に約束）", "D-CA-05・14"], ["S6", "支出の30%以上を、カナダ側が権利の過半を持つ共同制作に", "D-CA-11"]], ["米国", ["NO", "連邦の義務なし。州が税額控除で誘致", "D-US-04〜06"], ["NO", "なし", "D-US-06"], ["WD", "Fin-Syn規則を1995年に廃止", "D-US-01〜03"]], ["韓国", ["NO", "なし。OTTは付加通信役務で基金の対象外（2024年に売上1%以内の分担金を課す議員法案。審議状況は未確認）", "C-KR-01・02・14"], ["NO", "配信にはなし。参考：地上波は国内制作の番組を年間放送時間の80%以上（総合編成局、2026年6月の告示）、映画館には韓国映画の上映義務（年間上映日数の5分の1以上。2006年に5分の2から半減、米韓FTAでは年73日）", "C-KR-09〜13・15・16"], ["NA", "未収集", ""]], ["日本", ["NO", "なし。補助金・予算の拡大で対応（政府全体589億円）", "E-JP-12・19・20"], ["S3", "CTVプロミネンスを総務省が検討中", "E-JP-11"], ["NO", "なし。法律で比率・期間を定めず、製作取引のガイドラインで窓口業務・収益配分の協議を求める", "E-JP-26〜29"]]], "AR": [["認定額", 2021, "映像", "放送", 833.8], ["認定額", 2021, "映画", "放送", 386.9], ["認定額", 2021, "映像", "配信", 144.2], ["認定額", 2021, "映画", "配信", 42.1], ["認定額", 2022, "映像", "放送", 879.6], ["認定額", 2022, "映画", "放送", 356.9], ["認定額", 2022, "映像", "配信", 286.8], ["認定額", 2022, "映画", "配信", 58.5], ["認定額", 2023, "映像", "放送", 889.6], ["認定額", 2023, "映画", "放送", 360.4], ["認定額", 2023, "映像", "配信", 265.9], ["認定額", 2023, "映画", "配信", 71.0], ["認定額", 2024, "映像", "放送", 850.2], ["認定額", 2024, "映画", "放送", 363.1], ["認定額", 2024, "映像", "配信", 316.7], ["認定額", 2024, "映画", "配信", 80.3], ["認定額", 2025, "映像", "放送", 807.5], ["認定額", 2025, "映画", "放送", 310.3], ["認定額", 2025, "映像", "配信", 389.5], ["認定額", 2025, "映画", "配信", 135.9], ["申告額", 2022, "映像", "France Télévisions", 427.0], ["申告額", 2022, "映像", "TF1", 188.0], ["申告額", 2022, "映像", "M6", 140.0], ["申告額", 2022, "映像", "Canal+", 93.0], ["申告額", 2022, "映像", "その他の放送", 39.0], ["申告額", 2022, "映像", "配信（事業者別は非公表）", 288.0], ["申告額", 2023, "映像", "France Télévisions", 428.0], ["申告額", 2023, "映像", "TF1", 190.0], ["申告額", 2023, "映像", "M6", 131.0], ["申告額", 2023, "映像", "Canal+", 97.0], ["申告額", 2023, "映像", "その他の放送", 47.0], ["申告額", 2023, "映像", "配信（事業者別は非公表）", 299.0], ["申告額", 2024, "映像", "France Télévisions", 407.0], ["申告額", 2024, "映像", "TF1", 184.0], ["申告額", 2024, "映像", "M6", 129.0], ["申告額", 2024, "映像", "Canal+", 102.0], ["申告額", 2024, "映像", "その他の放送", 33.0], ["申告額", 2024, "映像", "Netflix", 222.0], ["申告額", 2024, "映像", "その他の配信", 101.0], ["申告額", 2025, "映像", "France Télévisions", 406.0], ["申告額", 2025, "映像", "TF1", 184.0], ["申告額", 2025, "映像", "M6", 129.0], ["申告額", 2025, "映像", "Canal+", 74.0], ["申告額", 2025, "映像", "その他の放送", 27.0], ["申告額", 2025, "映像", "Netflix", 250.0], ["申告額", 2025, "映像", "その他の配信", 141.0], ["申告額", 2022, "映画", "France Télévisions", 66.0], ["申告額", 2022, "映画", "TF1", 52.0], ["申告額", 2022, "映画", "M6", 29.0], ["申告額", 2022, "映画", "Canal+", 192.0], ["申告額", 2022, "映画", "その他の放送", 22.0], ["申告額", 2022, "映画", "配信（事業者別は非公表）", 58.0], ["申告額", 2023, "映画", "France Télévisions", 66.0], ["申告額", 2023, "映画", "TF1", 51.0], ["申告額", 2023, "映画", "M6", 28.0], ["申告額", 2023, "映画", "Canal+", 185.0], ["申告額", 2023, "映画", "その他の放送", 24.0], ["申告額", 2023, "映画", "配信（事業者別は非公表）", 74.0], ["申告額", 2024, "映画", "France Télévisions", 66.0], ["申告額", 2024, "映画", "TF1", 47.0], ["申告額", 2024, "映画", "M6", 28.0], ["申告額", 2024, "映画", "Canal+", 216.0], ["申告額", 2024, "映画", "その他の放送", 4.0], ["申告額", 2024, "映画", "配信（事業者別は非公表）", 81.0], ["申告額", 2025, "映画", "France Télévisions", 70.0], ["申告額", 2025, "映画", "TF1", 57.0], ["申告額", 2025, "映画", "M6", 30.0], ["申告額", 2025, "映画", "Canal+", 156.0], ["申告額", 2025, "映画", "その他の放送", 3.0], ["申告額", 2025, "映画", "Netflix", 58.0], ["申告額", 2025, "映画", "その他の配信", 73.0]], "EST": [{"c": "フランス", "by": 2024, "rev": 1639.664, "cur": "百万ユーロ", "rate": 20.0, "est": 327.9, "act": 308.0, "ay": 2025, "al": "2025年の申告額（映像250＋映画58）", "st": "申告額"}, {"c": "スペイン", "by": 2023, "rev": 690.64, "cur": "百万ユーロ", "rate": 5.0, "est": 34.5, "act": 53.4, "ay": 2024, "al": "2024年に当局（CNMC）が認めた投資額（義務に数えた投資50.76＋基金拠出2.69、申告は50.82）。義務額は機密、結果は「義務を上回った」", "st": "当局が認めた額"}, {"c": "イタリア", "by": 2024, "rev": 741.1, "cur": "百万ユーロ", "rate": 16.0, "est": 118.6, "act": 140.9, "ay": 2024, "al": "当局（AGCOM）集計：EU域内の配信事業者の欧州作品投資に占めるNetflixの割合40.9%（2024年）。投資合計3.44億€（国内2事業者を含む）×40.9%＝上限", "st": "当局集計からの上限"}, {"c": "英国（仮定）", "by": 2024, "rev": 1849.599, "cur": "百万ポンド", "rate": 5.0, "est": 92.48, "act": "", "al": "義務なし（政府が5%課金の勧告を拒否）", "st": ""}]};
+const M={m:['お金','var(--c1)'],e:['露出','var(--c2)'],r:['権利','var(--c4)'],o:['組織','var(--other)']};
+const DIR={up:'↑',dn:'↓',mx:'◆',nt:'―'};
+const KEYS=Object.keys(DATA.C);
+const P={'日本×フランス':['JP','FR'],'日本×欧州':['JP','FR','EU','UK','DE','ES','IT'],'日本×北米':['JP','US','CA'],'日本×韓国':['JP','KR'],'全部':KEYS};
+let sel=['JP','FR'],mf='all';
+const tip=document.getElementById('tip');
+function showTip(ev,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(ev.clientX+14,innerWidth-310);tip.style.left=x+'px';tip.style.top=(ev.clientY+14)+'px';}
+function hideTip(){tip.style.opacity=0;}
+function btn(t,on,f){const b=document.createElement('button');b.setAttribute('aria-pressed',on);b.textContent=t;b.onclick=f;return b;}
+function drawTL(){
+  const pre=document.getElementById('pre');pre.innerHTML='';
+  Object.keys(P).forEach(k=>pre.appendChild(btn(k,P[k].join()==sel.join(),()=>{sel=P[k].slice();drawTL();})));
+  const ct=document.getElementById('cty');ct.innerHTML='';
+  KEYS.forEach(k=>ct.appendChild(btn(DATA.C[k],sel.includes(k),()=>{const i=sel.indexOf(k);if(i>=0){if(sel.length>1)sel.splice(i,1);}else{sel.push(k);sel.sort((a,b)=>KEYS.indexOf(a)-KEYS.indexOf(b));}drawTL();})));
+  const m=document.getElementById('mf');m.innerHTML='';
+  [['all','すべて'],['m','お金'],['e','露出'],['r','権利']].forEach(([k,t])=>m.appendChild(btn(t,mf==k,()=>{mf=k;drawTL();})));
+  const compact=sel.length>4,cols='52px repeat('+sel.length+',minmax(0,1fr))';
+  const tl=document.getElementById('tl');tl.innerHTML='';
+  const h=document.createElement('div');h.className='trow hd';h.style.gridTemplateColumns=cols;
+  h.innerHTML='<div></div>'+sel.map(c=>'<div class="ch">'+DATA.C[c]+'</div>').join('');tl.appendChild(h);
+  const ev=DATA.E.filter(e=>sel.includes(e[0])&&(mf=='all'||e[2]==mf));
+  const ys=[...new Set(ev.map(e=>e[1].slice(0,4)))].sort();
+  ys.forEach(y=>{
+    const r=document.createElement('div');r.className='trow';r.style.gridTemplateColumns=cols;
+    let s='<div class="yr">'+y+'</div>';
+    sel.forEach(c=>{s+='<div>'+ev.filter(e=>e[0]==c&&e[1].slice(0,4)==y).map(e=>{const i=DATA.E.indexOf(e);
+      return '<div class="cd '+e[4]+'" style="border-left-color:'+M[e[2]][1]+'" data-i="'+i+'"><span class="ar">'+DIR[e[4]]+'</span><b>'+e[5]+'</b>'+(compact?'':'<span class="tag">'+e[3]+'</span><span class="s">'+e[6]+'</span>')+'</div>';}).join('')+'</div>';});
+    r.innerHTML=s;tl.appendChild(r);
+  });
+  tl.querySelectorAll('.cd').forEach(el=>el.onclick=()=>{const e=DATA.E[+el.dataset.i];
+    const d=e[1].length>4?e[1].slice(0,4)+'年'+parseInt(e[1].slice(5))+'月':e[1]+'年';
+    document.getElementById('dt').innerHTML='<b>'+DATA.C[e[0]]+'・'+d+'　'+DIR[e[4]]+' '+e[5]+'</b>　<span class="tag">'+M[e[2]][0]+'</span> <span class="tag">'+e[3]+'</span><br>'+e[6];});
+}
+const LBL={S8:'施行',S7:'施行',S6:'決定・適用待ち',S5:'法案',S3:'検討',NO:'なし',WD:'撤回・廃止',NA:'未収集'};
+function drawMX(){
+  document.querySelector('#mx tbody').innerHTML=DATA.MX.map(r=>'<tr><td class="cn">'+r[0]+'</td>'+r.slice(1).map(c=>'<td><span class="st '+c[0]+'">'+LBL[c[0]]+'</span><br>'+(c[0]=='NA'?'<span style="color:var(--muted)">'+c[1]+'</span>':c[1])+(c[2]?'<span class="cid">'+c[2]+'</span>':'')+'</td>').join('')+'</tr>').join('');
+}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function drawC3(){
+  const R=DATA.AR.filter(r=>r[0]=='認定額');
+  const g2=(y,w,m)=>{const f=R.find(r=>r[1]==y&&r[3]==w&&r[2]==m);return f?f[4]:null;};
+  const keys=[{k:'L',n:'放送（内訳なし）',c:'#7c8494'},{k:'LA',n:'放送・映像作品',c:'#5f6a80'},{k:'LC',n:'放送・映画',c:'#9aa3b5'},{k:'SA',n:'配信・映像作品',c:css('--c2')},{k:'SC',n:'配信・映画',c:'#f2a47e'}];
+  const get=(y,k)=>{const i=DATA.yrs.indexOf(y);const sp=y>=2021;
+    if(k=='L')return sp?null:DATA.lin[i]; if(k=='SA')return sp?g2(y,'配信','映像'):DATA.smad[i];
+    if(k=='LA')return sp?g2(y,'放送','映像'):null; if(k=='LC')return sp?g2(y,'放送','映画'):null; if(k=='SC')return sp?g2(y,'配信','映画'):null;};
+  stack('c3',DATA.yrs,keys,get,{max:1800,h:380,tb:'tb3',minLbl:true,after:(svg,x,yS,mg,H)=>{
+    const xa=x(2021)-x.step()*x.padding()/2-2;
+    svg.append('line').attr('x1',xa).attr('x2',xa).attr('y1',mg.t-6).attr('y2',H-mg.b).attr('stroke',css('--accent')).attr('stroke-dasharray','4 3');
+    svg.append('text').attr('class','lbl m').attr('x',xa-6).attr('y',mg.t+4).attr('text-anchor','end').text('2021年7月 SMAD政令');}});
+}
+function drawC4(){
+  const el=document.getElementById('c4');el.innerHTML='';
+  const NF=DATA.NF,W=Math.max(320,el.clientWidth),rh=30,mg={t:8,r:44,b:26,l:92},gap=18;
+  const rows=[];NF.forEach((d,i)=>{if(i>0&&NF[i-1].label[0]!=d.label[0])rows.push(null);rows.push(d);});
+  const H=mg.t+mg.b+rows.reduce((a,r)=>a+(r?rh:gap),0);
+  const x=d3.scaleLinear().domain([0,100]).range([mg.l,W-mg.r]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('g').attr('class','grid').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(5).tickSize(-(H-mg.t-mg.b)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(v=>v+'%'));
+  const segs=[['fee','親会社側への支払い',css('--c1')],['mk','マーケティング費',css('--warn')],['oth','その他の費用','#3a4357'],['op','営業利益',css('--c3')]];
+  let y=mg.t;
+  rows.forEach(r=>{if(!r){y+=gap;return;}
+    svg.append('text').attr('class','lbl').attr('x',mg.l-8).attr('y',y+rh/2+4).attr('text-anchor','end').text(r.label.replace('仏','フランス').replace('英','英国').replace('韓','韓国'));
+    let acc=0;segs.forEach(([k,n,c])=>{const v=r[k];if(!v){return;}
+      svg.append('rect').attr('x',x(acc)).attr('y',y+4).attr('width',Math.max(0,x(acc+v)-x(acc)-1)).attr('height',rh-8).attr('fill',c)
+       .on('mousemove',ev=>showTip(ev,`<b>${r.label.replace('仏','フランス ').replace('英','英国 ').replace('韓','韓国 ')}年度</b><div class="r"><span class="k"><i style="background:${c}"></i>${n}</span><span>${v.toFixed(1)}%</span></div><div class="r"><span class="k">売上</span><span>${Number(r.rev).toLocaleString()} ${r.unit}</span></div>`)).on('mouseleave',hideTip);
+      if((k!='op'&&x(acc+v)-x(acc)>=42)||k=='op')svg.append('text').attr('class','lbl in').attr('x',k=='op'?x(acc+v)+4:x(acc)+(x(acc+v)-x(acc))/2).attr('text-anchor',k=='op'?'start':'middle').attr('y',y+rh/2+4).style('fill',k=='op'?css('--c3'):'#fff').text(v.toFixed(1)+'%');
+      acc+=v;});
+    y+=rh;});
+  document.getElementById('tb4').innerHTML='<table><tr><th>法人・年度</th><th>売上</th><th>親会社側への支払い</th><th>マーケティング費</th><th>その他の費用</th><th>営業利益</th></tr>'+NF.map(r=>`<tr><td>${r.label}</td><td>${Number(r.rev).toLocaleString()} ${r.unit}</td><td>${r.fee.toFixed(1)}%</td><td>${r.mk?r.mk.toFixed(1)+'%':'—'}</td><td>${r.oth.toFixed(1)}%</td><td>${r.op.toFixed(1)}%</td></tr>`).join('')+'</table>';
+}
+
+function wrapT(svg,str,x0,y0,maxW,fill){
+  const t=svg.append('text').attr('class','lbl').attr('x',x0).attr('y',y0);if(fill)t.style('fill',fill);
+  let line='',n=0,ts=t.append('tspan').attr('x',x0).attr('dy',0);
+  for(const ch of [...str]){ts.text(line+ch);if(ts.node().getComputedTextLength()>maxW&&line){ts.text(line);line=ch;n++;ts=t.append('tspan').attr('x',x0).attr('dy',15).text(ch);}else line+=ch;}
+  return n+1;
+}
+function hbarsN(el,rows,opt,W){
+  const L=6,R=34,top=6,bot=26,x=d3.scaleLinear().domain([0,opt.max]).range([L,W-R]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} 100`);const g=svg.append('g');let y=top;
+  rows.forEach(r=>{
+    const head=(r.cc!=null?r.cc+'　':'')+(r.k||'');
+    if(head){const n=wrapT(g,head,L,y+12,W-L-4);y+=15*n+2;}
+    if(r.none){const n=wrapT(g,r.none,L+4,y+12,W-L-8,'#9aa3b2');y+=15*n+10;return;}
+    const bh=16,x1=x(r.v);
+    (opt.arrow?(()=>{const cy=y+bh/2,sh=5,hh=9,xs=Math.max(L,x1-12);return g.append('path').attr('d',`M${L},${cy-sh}L${xs},${cy-sh}L${xs},${cy-hh}L${x1},${cy}L${xs},${cy+hh}L${xs},${cy+sh}L${L},${cy+sh}Z`).attr('fill',r.c);})()
+      :g.append('rect').attr('x',L).attr('y',y).attr('width',Math.max(0,x1-L)).attr('height',bh).attr('fill',r.c).attr('rx',2))
+      .on('mousemove',ev=>showTip(ev,`<b>${head}</b><div class="r"><span class="k">${opt.unit}</span><span>${r.v.toLocaleString()}${r.ghost!=null?'（拡大前 '+r.ghost+'）':''}</span></div>${r.n?'<div class="r"><span class="k">'+r.n+'</span></div>':''}`)).on('mouseleave',hideTip);
+    if(r.ghost!=null)g.append('line').attr('x1',x(r.ghost)).attr('x2',x(r.ghost)).attr('y1',y-2).attr('y2',y+bh+2).attr('stroke','#fff').attr('stroke-width',2).attr('stroke-dasharray','3 2');
+    const lab=(r.vt||r.v.toLocaleString())+(r.lab||'')+(r.ghost!=null?'（拡大前 '+r.ghost+'）':'');
+    const t=g.append('text').attr('class','lbl').attr('x',x(Math.max(r.v,r.ghost||0))+6).attr('y',y+bh/2+4).text(lab);
+    const tw=t.node().getComputedTextLength();
+    if(x(Math.max(r.v,r.ghost||0))+6+tw<=W-2){y+=bh+10;return;}
+    if(x1-L>tw+12){t.attr('x',x1-6).attr('text-anchor','end').style('fill','#fff');y+=bh+10;return;}
+    t.remove();const v=(r.vt||r.v.toLocaleString())+((r.lab||'').match(/^[^（(]*/)[0]);
+    const rest=lab.slice(v.length);const tv=g.append('text').attr('class','lbl').attr('x',x(Math.max(r.v,r.ghost||0))+6).attr('y',y+bh/2+4).text(v);
+    if(x(Math.max(r.v,r.ghost||0))+6+tv.node().getComputedTextLength()>W-2){tv.attr('x',x1-6).attr('text-anchor','end').style('fill','#fff');}
+    y+=bh+4;const n=rest?wrapT(g,rest,L+4,y+12,W-L-8):0;y+=15*n+8;
+  });
+  const H=y+bot;svg.attr('viewBox',`0 0 ${W} ${H}`);
+  const tk=opt.tv?d3.axisBottom(x).tickValues(opt.tv.filter((v,k)=>k%3==0)):d3.axisBottom(x).ticks(3);
+  svg.insert('g',':first-child').attr('class','grid').attr('transform',`translate(0,${H-bot})`).call(tk.tickSize(-(H-bot-top)).tickFormat(''));
+  const tk2=opt.tv?d3.axisBottom(x).tickValues(opt.tv.filter((v,k)=>k%3==0)):d3.axisBottom(x).ticks(3);
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-bot})`).call(tk2.tickFormat(d3.format(',')));
+}
+function hbars(elId,rows,opt){
+  const el=document.getElementById(elId);el.innerHTML='';
+  if(el.clientWidth<520&&!opt.wide){hbarsN(el,rows,opt,Math.max(300,el.clientWidth));return;}
+  const W=Math.max(320,el.clientWidth),rh=34,mg={t:8,r:70,b:26,l:opt.l||150};
+  const H=mg.t+mg.b+rows.length*rh;
+  const x=d3.scaleLinear().domain([0,opt.max]).range([mg.l,W-mg.r]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('g').attr('class','grid').attr('transform',`translate(0,${H-mg.b})`).call(opt.tv?d3.axisBottom(x).tickValues(W<520?opt.tv.filter((v,k)=>k%3==0):opt.tv).tickSize(-(H-mg.t-mg.b)).tickFormat(''):d3.axisBottom(x).ticks(W<520?3:5).tickSize(-(H-mg.t-mg.b)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(opt.tv?d3.axisBottom(x).tickValues(W<520?opt.tv.filter((v,k)=>k%3==0):opt.tv).tickFormat(d3.format(',')):d3.axisBottom(x).ticks(W<520?3:5).tickFormat(d3.format(',')));
+  rows.forEach((r,i)=>{const y=mg.t+i*rh;
+    if(r.cc!=null){svg.append('text').attr('class','lbl').attr('x',4).attr('y',y+rh/2+4).attr('text-anchor','start').text(r.cc);svg.append('text').attr('class','lbl').attr('x',opt.kx||30).attr('y',y+rh/2+4).attr('text-anchor','start').text(r.k);}
+    else svg.append('text').attr('class','lbl').attr('x',mg.l-8).attr('y',y+rh/2+4).attr('text-anchor','end').text(r.k);
+    if(r.none){svg.append('text').attr('class','lbl').attr('x',mg.l+6).attr('y',y+rh/2+4).style('fill','#9aa3b2').text(r.none);return;}
+    (opt.arrow?(()=>{const cy=y+rh/2,sh=7,hh=13,x1=x(r.v),xs=Math.max(mg.l,x1-16);return svg.append('path').attr('d',`M${mg.l},${cy-sh}L${xs},${cy-sh}L${xs},${cy-hh}L${x1},${cy}L${xs},${cy+hh}L${xs},${cy+sh}L${mg.l},${cy+sh}Z`).attr('fill',r.c);})()
+      :svg.append('rect').attr('x',mg.l).attr('y',y+6).attr('width',Math.max(0,x(r.v)-mg.l)).attr('height',rh-12).attr('fill',r.c).attr('rx',2).attr('opacity',r.ghost!=null?0.9:1))
+      .on('mousemove',ev=>showTip(ev,`<b>${r.cc!=null?r.cc+' ':''}${r.k}</b><div class="r"><span class="k">${opt.unit}</span><span>${r.v.toLocaleString()}${r.ghost!=null?'（拡大前 '+r.ghost+'）':''}</span></div>${r.n?'<div class="r"><span class="k">'+r.n+'</span></div>':''}`)).on('mouseleave',hideTip);
+    if(r.ghost!=null){svg.append('line').attr('x1',x(r.ghost)).attr('x2',x(r.ghost)).attr('y1',y+2).attr('y2',y+rh-2).attr('stroke','#fff').attr('stroke-width',2).attr('stroke-dasharray','3 2');}
+    if(r.inside){svg.append('text').attr('class','lbl').attr('x',x(r.v)-8).attr('y',y+rh/2+4).attr('text-anchor','end').style('fill','#fff').text(r.v.toLocaleString()+(r.lab||''));return;}
+    {const t=svg.append('text').attr('class','lbl').attr('x',x(Math.max(r.v,r.ghost||0))+6).attr('y',y+rh/2+4).text((r.vt||r.v.toLocaleString())+(r.lab||'')+(r.ghost!=null?'（拡大前 '+r.ghost+'）':''));
+     const tw=t.node().getComputedTextLength();if(x(Math.max(r.v,r.ghost||0))+6+tw>W-2){if(x(r.v)-mg.l>tw+12)t.attr('x',x(r.v)-6).attr('text-anchor','end').style('fill','#fff');else t.style('font-size','10px');}}
+  });
+}
+
+const CC={'France Télévisions':'#4b93ec','TF1':'#86b8f4','M6':'#2c63a8','Canal+':'#9085e9','その他の放送':'#7c8494','Netflix':'#e46c36','その他の配信':'#f2a47e','配信（事業者別は非公表）':'#c98a64'};
+function stack(elId,yrs,keys,get,opt){
+  const el=document.getElementById(elId);el.innerHTML='';
+  const W=Math.max(320,el.clientWidth),H=opt.h||340,mg={t:24,r:12,b:28,l:52};
+  const x=d3.scaleBand().domain(yrs).range([mg.l,W-mg.r]).padding(.32);
+  const yS=d3.scaleLinear().domain([0,opt.max]).range([H-mg.b,mg.t]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('g').attr('class','grid').attr('transform',`translate(${mg.l},0)`).call(d3.axisLeft(yS).ticks(6).tickSize(-(W-mg.l-mg.r)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(${mg.l},0)`).call(d3.axisLeft(yS).ticks(6).tickFormat(d3.format(',')));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).tickValues(W<520&&yrs.length>8?yrs.filter(v=>v%2):null));
+  if(opt.after)opt.after(svg,x,yS,mg,H);
+  const MK=!!opt.marks,SIDE=MK&&W>=520,labW=78,BW=SIDE?Math.min(x.step()*0.5,x.step()-labW-14):x.bandwidth();
+  const BX=y=>SIDE?x(y)+x.bandwidth()/2-(BW+6+labW)/2:x(y);
+  yrs.forEach(y=>{let acc=0;const parts=[];
+    keys.forEach(k=>{const v=get(y,k.k);if(!v)return;parts.push([k,v]);
+      const h=yS(acc)-yS(acc+v);
+      svg.append('rect').attr('x',BX(y)).attr('width',BW).attr('y',yS(acc+v)).attr('height',Math.max(0,h-1)).attr('fill',k.c);
+      if(h>=15&&BW>=(opt.minLbl?44:30))svg.append('text').attr('class','lbl in').attr('text-anchor','middle').attr('x',BX(y)+BW/2).attr('y',yS(acc+v/2)+4).style('fill','#fff').style('font-size','11px').text(Math.round(v).toLocaleString());
+      acc+=v;});
+    if(MK&&opt.marks[y]!=null){const mv=opt.marks[y],cx=BX(y)+BW/2;
+      svg.append('line').attr('x1',BX(y)).attr('x2',BX(y)+BW+(SIDE?4:0)).attr('y1',yS(mv)).attr('y2',yS(mv)).attr('stroke','#fff').attr('stroke-width',2).attr('stroke-dasharray','5 3');
+      if(SIDE){svg.append('text').attr('class','lbl').attr('text-anchor','middle').attr('x',cx).attr('y',yS(acc)-7).text('申告 '+Math.round(acc).toLocaleString());
+        svg.append('text').attr('class','lbl m').attr('x',BX(y)+BW+6).attr('y',yS(mv)+4).text('認定 '+Math.round(mv).toLocaleString());}
+      else{const top=Math.min(yS(acc),yS(mv));
+        svg.append('text').attr('class','lbl').attr('text-anchor','middle').attr('x',cx).attr('y',top-20).style('font-size','10px').text('申告'+Math.round(acc).toLocaleString());
+        svg.append('text').attr('class','lbl m').attr('text-anchor','middle').attr('x',cx).attr('y',top-7).style('font-size','10px').text('認定'+Math.round(mv).toLocaleString());}}
+    else if(x.bandwidth()>=30)svg.append('text').attr('class','lbl').attr('text-anchor','middle').attr('x',x(y)+x.bandwidth()/2).attr('y',yS(acc)-6).text(Math.round(acc).toLocaleString());
+    svg.append('rect').attr('x',x(y)-x.step()*x.padding()/2).attr('width',x.step()).attr('y',mg.t).attr('height',H-mg.b-mg.t).attr('fill','transparent')
+     .on('mousemove',ev=>showTip(ev,`<b>${y}年</b>`+parts.slice().reverse().map(([k,v])=>`<div class="r"><span class="k"><i style="background:${k.c}"></i>${k.n||k.k}</span><span>${v.toLocaleString()}</span></div>`).join('')+`<div class="r"><span class="k">合計（百万€）</span><span>${(Math.round(acc*10)/10).toLocaleString()}</span></div>`+(opt.marks&&opt.marks[y]!=null?`<div class="r"><span class="k">認定額（百万€）</span><span>${opt.marks[y].toLocaleString()}（申告額の${Math.round(opt.marks[y]/acc*100)}%）</span></div>`:''))).on('mouseleave',hideTip);
+  });
+  if(opt.tb)document.getElementById(opt.tb).innerHTML='<table><tr><th></th>'+yrs.map(y=>'<th>'+y+'</th>').join('')+'</tr>'+keys.map(k=>'<tr><td>'+(k.n||k.k)+'</td>'+yrs.map(y=>'<td>'+(get(y,k.k)!=null?get(y,k.k).toLocaleString():'—')+'</td>').join('')+'</tr>').join('')+'<tr><td>合計</td>'+yrs.map(y=>'<td>'+(Math.round(keys.reduce((a,k)=>a+(get(y,k.k)||0),0)*10)/10).toLocaleString()+'</td>').join('')+'</tr>'+(opt.marks?'<tr><td>認定額</td>'+yrs.map(y=>'<td>'+(opt.marks[y]!=null?opt.marks[y].toLocaleString():'—')+'</td>').join('')+'</tr>':'')+'</table><p class="note">単位：百万ユーロ</p>';
+}
+function _unusedC3c(){
+  const R=DATA.AR.filter(r=>r[0]=='認定額');const yrs=[...new Set(R.map(r=>r[1]))];
+  const get=(y,k)=>{const [w,m]=k.split('|');const f=R.find(r=>r[1]==y&&r[3]==w&&r[2]==m);return f?f[4]:null;};
+  stack('c3c',yrs,[{k:'放送|映像',n:'放送・映像作品',c:'#5f6a80'},{k:'放送|映画',n:'放送・映画',c:'#9aa3b5'},{k:'配信|映像',n:'配信・映像作品',c:css('--c2')},{k:'配信|映画',n:'配信・映画',c:'#f2a47e'}],get,{max:1800,tb:'tb3c'});
+}
+let C3D='合計';
+function drawC3d(){
+  const bx=document.getElementById('c3dbtn');bx.innerHTML='';
+  [['合計','合計（映像作品＋映画）'],['映像','映像作品'],['映画','映画']].forEach(([m,l])=>bx.appendChild(btn(l,C3D==m,()=>{C3D=m;drawC3d();})));
+  const D=DATA.AR.filter(r=>r[0]=='申告額');const yrs=[...new Set(D.map(r=>r[1]))];
+  const RT=DATA.AR.filter(r=>r[0]=='認定額');
+  const val=(y,m,k)=>{const f=D.find(r=>r[1]==y&&r[2]==m&&r[3]==k);return f?f[4]:null;};
+  const SM='配信（事業者別は非公表）';
+  let get;
+  if(C3D=='合計'){
+    get=(y,k)=>{const nfBoth=val(y,'映像','Netflix')!=null&&val(y,'映画','Netflix')!=null;
+      const smad=m=>['Netflix','その他の配信',SM].reduce((a,c)=>a+(val(y,m,c)||0),0);
+      if(['Netflix','その他の配信',SM].includes(k)){
+        if(nfBoth){if(k==SM)return null;const s=(val(y,'映像',k)||0)+(val(y,'映画',k)||0);return s||null;}
+        return k==SM?smad('映像')+smad('映画'):null;}
+      const s=(val(y,'映像',k)||0)+(val(y,'映画',k)||0);return s||null;};
+  }else get=(y,k)=>val(y,C3D,k);
+  const order=['France Télévisions','TF1','M6','Canal+','その他の放送',SM,'その他の配信','Netflix'];
+  const keys=order.filter(k=>yrs.some(y=>get(y,k)!=null)).map(k=>({k,c:CC[k]}));
+  const marks={};yrs.forEach(y=>{const v=RT.filter(r=>r[1]==y&&(C3D=='合計'||r[2]==C3D)).reduce((a,r)=>a+r[4],0);if(v)marks[y]=Math.round(v*10)/10;});
+  document.getElementById('c3dleg').innerHTML=keys.map(k=>'<span><i style="background:'+k.c+'"></i>'+k.k+'</span>').join('')+'<span><i style="background:transparent;border-top:2px dashed #fff;height:0;border-radius:0"></i>認定額（当局が義務に数えた支出額）</span>';
+  stack('c3d',yrs,keys,get,{max:C3D=='合計'?1800:(C3D=='映像'?1400:500),tb:'tb3d',marks});
+}
+function drawC4b(){
+  const el=document.getElementById('c4b');el.innerHTML='';
+  const D=DATA.EST.filter(r=>r.cur=='百万ユーロ');
+  const W=Math.max(320,el.clientWidth),gh=62,mg={t:8,r:W<520?150:330,b:26,l:W<520?60:84},nt=W<520?3:6;const H=mg.t+mg.b+D.length*gh;
+  const x=d3.scaleLinear().domain([0,360]).range([mg.l,W-mg.r]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  const df=svg.append('defs');df.append('pattern').attr('id','hatch').attr('patternUnits','userSpaceOnUse').attr('width',6).attr('height',6).attr('patternTransform','rotate(45)')
+    .append('rect').attr('width',2.5).attr('height',6).attr('fill',css('--c2'));
+  svg.append('g').attr('class','grid').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(nt).tickSize(-(H-mg.t-mg.b)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(nt).tickFormat(d3.format(',')));
+  D.forEach((r,i)=>{const y=mg.t+i*gh;const up=r.st=='当局集計からの上限';
+    svg.append('text').attr('class','lbl').attr('x',mg.l-8).attr('y',y+gh/2+4).attr('text-anchor','end').text(r.c);
+    svg.append('rect').attr('x',mg.l).attr('y',y+8).attr('width',x(r.est)-mg.l).attr('height',20).attr('fill','none').attr('stroke',css('--fg2')).attr('stroke-dasharray','4 3').attr('stroke-width',1.5);
+    svg.append('text').attr('class','lbl').attr('x',x(r.est)+6).attr('y',y+22).text('①推定の義務額 '+r.est.toLocaleString()+(W<520?'':'（'+r.by+'年の売上×'+r.rate+'%）'));
+    if(r.act!==''){svg.append('rect').attr('x',mg.l).attr('y',y+32).attr('width',x(r.act)-mg.l).attr('height',20).attr('fill',up?'url(#hatch)':css('--c2')).attr('stroke',up?css('--c2'):null).attr('rx',2);
+      const pre=r.st=='申告額'?'②'+r.ay+'年の申告額 ':(r.st=='当局が認めた額'?'③'+r.ay+'年の投資で当局が認めた額 ':'③'+r.ay+'年の当局集計からの上限 ');
+      svg.append('text').attr('class','lbl').attr('x',x(r.act)+6).attr('y',y+46).text((W<520?'':pre)+(up?'最大 ':'')+r.act.toLocaleString()+'（推定の'+(up?'最大':'')+Math.round(r.act/r.est*100)+'%）');}
+    else svg.append('text').attr('class','lbl m').attr('x',mg.l+4).attr('y',y+46).text(r.al);
+  });
+  document.getElementById('tb4b').innerHTML='<table><tr><th>国</th><th>元の売上（年）</th><th>率</th><th>①推定の義務額</th><th>実績（段階・年）</th><th>実績の額</th></tr>'+DATA.EST.map(r=>`<tr><td>${r.c}</td><td>${r.rev.toLocaleString()} ${r.cur}（${r.by}年）</td><td>${r.rate}%</td><td>${r.est.toLocaleString()}</td><td>${r.st?r.st+'（'+r.ay+'年）':'—'}</td><td>${r.act!==''?r.act.toLocaleString()+'　'+r.al:r.al}</td></tr>`).join('')+'</table>';
+}
+function drawC3b(){
+  hbars('c3b',[{k:'2024年 映像作品',v:222,c:css('--c2'),lab:'（19%）'},{k:'2025年 映像作品',v:250,c:css('--c2'),lab:'（約21%）'},{k:'2025年 映画',v:58,c:css('--c4'),lab:'（約13%）'}],{max:300,unit:'百万ユーロ',l:130});
+}
+function drawC5(){
+  hbars('c5',[{k:'米国',v:6176,c:css('--other'),n:'州の税額控除'},{k:'中国',v:1283,c:css('--other')},{k:'フランス',v:1233,c:css('--other'),n:'CNC（配信の投資義務は含まない）'},{k:'韓国',v:762,c:css('--other')},{k:'日本（政府全体）',v:589,ghost:252,c:css('--c1'),n:'拡大後。拡大前は252'}],{max:6500,unit:'億円',l:130});
+}
+const JK={ctl:['国の統制','var(--dn)'],lib:['統制の撤廃・自律','var(--up)'],know:['海外の仕組みを把握','var(--c4)'],cons:['検討','var(--mx)'],rej:['見送り・否定','#8a93a1'],sup:['後押しの道具を選ぶ','var(--c1)']};
+const JT=[
+ ['1925','映画の検閲を全国統一','内務省の「活動写真『フィルム』検閲規則」で、警察署ごとの検閲を内務省のもとに一本化','ctl','E-JP-63'],
+ ['1926','日本放送協会を設立','政府の主導で設立。逓信省の監督のもとで統制が強まり、1936年には内閣情報委員会が置かれた','ctl','E-JP-69'],
+ ['1939','映画法','許可制・検閲に加え、第15条で特定の映画の上映命令、第16条で外国映画の上映の種類・数量の制限','ctl','E-JP-64;E-JP-65'],
+ ['1945','総司令部が統制の撤廃を指令','SCAPIN-146（10月16日）。「上映される外国映画の比率の管理」などの権限を挙げ、自由な人々が警察に委ねる権限ではないとした。12月26日に映画法を廃止','lib','E-JP-66;E-JP-67'],
+ ['1949','業界の自主規制（旧映倫）','映画界が映画倫理規程を定め、管理委員会を発足','lib','E-JP-68'],
+ ['1950','放送法（自律）','第1条で放送の不偏不党、真実及び自律を保障。政府は番組の検閲・監督を一切行わないと説明','lib','E-JP-70;E-JP-71;E-JP-73'],
+ ['1950','映画産業振興決議（外国映画は外貨割当で輸入）','衆議院が全会一致で振興決議（輸入制限や上映枠には触れない）。外国映画は外貨資金割当制度で輸入され、量の制限の目的は外貨の管理','sup','E-JP-22;E-JP-23'],
+ ['1956','「映画法」の報道に警戒','国会で「戦前のように文化に対する統制」を懸念する声。文部大臣は検閲の法律は作らないと答弁','rej','E-JP-72'],
+ ['1962','業界が補助金を辞退し、減税へ','入場税の審議。業界は「国の干渉の端緒になるので補助金は望まない」とし、減税を全額入場料の引き下げに充てた','rej','E-JP-02;E-JP-03'],
+ ['1963','上映枠を審議会で検討','輸入自由化を前に、通産省がスクリーン・クォータを最大の論点に。業界団体の特別小委員会は9回','cons','E-JP-04;E-JP-05'],
+ ['1964','上映枠の結論が出ない','通産省は、文化と商品の関係、鑑賞の自由、興行館の利害、効果の不確かさを挙げた。大蔵省は「企業の自主性」に言及','cons','E-JP-55'],
+ ['1965','上映枠の法案を見送り、申し合わせへ','法案を準備したが提出せず、行政指導で外国映画専門の22館が6月1日から邦画を上映する約束。ロードショー館で年40日ほど。公正取引委員会は「不当な取引制限」の問題になりうると答弁','rej','E-JP-06;E-JP-07;E-JP-08;E-JP-09;E-JP-25'],
+ ['1966','輸出振興の製作融資','上映枠に代わる策として、1966年度から','sup','E-JP-10'],
+ ['1970','英国の制度を国会で紹介','委員が、英国が興行税の一部を財源に映画を支える制度を挙げた','know','E-JP-61'],
+ ['1994','文化庁報告がCNCを紹介','仏CNCの特別税による製作助成と「文化的例外」を紹介。求めた施策は芸術文化振興基金による助成の拡充や人材の育成','know','E-JP-44;E-JP-45;E-JP-46'],
+ ['1997','EUの独立制作支援を国会で説明','郵政省の放送行政局長が、放送局の出資25%以下の独立系制作会社への支援を説明。放送の外部発注の比率のルールは作られなかった','know','E-JP-58;E-JP-59'],
+ ['2003','懇談会「自律的な創造サイクル」','文化庁の映画振興に関する懇談会。国の支援は「自律を促すための過渡的なもの」。ファンド・税の優遇・公的融資の検討','sup','E-JP-47;E-JP-48;E-JP-49'],
+ ['2004','コンテンツ促進法（事業者の自律的発展）','基本理念に「コンテンツ事業者の自律的発展」。第20条の公正な取引関係の規定が、製作取引ガイドラインにつながる','sup','E-JP-50;E-JP-51;E-JP-56;E-JP-57'],
+ ['2004','上映枠は「極端な措置」','文化審議会の作業部会報告。望ましいのは人材の育成・補助金・税制などの環境整備','rej','E-JP-24'],
+ ['2005','文化多様性条約に賛成、締結はせず','148か国の賛成で採択。2010年に国内委員会が締結を建議、2013年に外務省が締結していない理由を説明','cons','E-JP-52;E-JP-53;E-JP-62'],
+ ['2024','業界が振興機関の検討を要望','日本版CNCの設立を求める会など10団体が内閣府に要望書','cons','E-JP-54'],
+ ['2026','表示の優先は「議論している段階」','総務省は4月の国会で、効果がデータで明らかでないと答弁。5月の取りまとめは自主規制の活用も含めて検討','cons','E-JP-11;E-JP-42'],
+ ['2026','戦略2026：財政支援を選ぶ','「総量規制」でなく「インセンティブ」。政府全体の支援を252億円から589億円へ。配信事業者の負担は国会でも論じられていない','sup','E-JP-19;E-JP-20;E-JP-12;E-JP-60']
+];
+let jf='all';
+function drawJT(){
+  const f=document.getElementById('jtf');f.innerHTML='';
+  [['all','すべて']].concat(Object.keys(JK).map(k=>[k,JK[k][0]])).forEach(([k,t])=>f.appendChild(btn(t,jf==k,()=>{jf=k;drawJT();})));
+  document.getElementById('jtleg').innerHTML=Object.keys(JK).map(k=>'<span><i style="background:'+JK[k][1]+'"></i>'+JK[k][0]+'</span>').join('');
+  const el=document.getElementById('jtl');
+  el.innerHTML=JT.map((e,i)=>[e,i]).filter(([e])=>jf=='all'||e[3]==jf).map(([e,i])=>'<div class="trow" style="grid-template-columns:52px minmax(0,1fr)"><div class="yr">'+e[0]+'</div><div><div class="cd nt" style="border-left-color:'+JK[e[3]][1]+'" data-j="'+i+'"><b>'+e[1]+'</b><span class="tag">'+JK[e[3]][0]+'</span><span class="s">'+e[2]+'</span></div></div></div>').join('');
+  el.querySelectorAll('.cd').forEach(c=>c.onclick=()=>{const e=JT[+c.dataset.j];
+    document.getElementById('jdt').innerHTML='<b style="color:var(--fg)">'+e[0]+'年　'+e[1]+'</b>　<span class="tag">'+JK[e[3]][0]+'</span><br>'+e[2];});
+}
+const JR=[
+ ['上映枠（映画館）',['S7','1962年 仏伊の例、1970年 英国の例'],['S6','1963〜64年 審議会'],['S5','1965年 準備したが提出せず'],['NO','—'],'行政指導による業界の申し合わせ（1965年、年40日ほど）。2004年に「極端な措置」','E-JP-04;E-JP-06;E-JP-08;E-JP-24'],
+ ['入場料などの税を作品に還元（CNC型）',['S7','1962年 仏伊の例、1994年 CNC'],['S6','1962年 税制調査会で業界に意向を確認'],['NO','—'],['NO','—'],'業界が補助金を辞退し、減税（1962年）。2024年に業界が振興機関の検討を要望','E-JP-02;E-JP-03;E-JP-44;E-JP-54'],
+ ['放送の外部発注の比率',['S7','1997年 EUの独立制作支援'],['NO','—'],['NO','—'],['NO','—'],'定めは作られず、各局の判断に委ねる','E-JP-58;E-JP-59'],
+ ['配信事業者への投資義務・拠出',['NA','—'],['NO','—'],['NO','—'],['NO','—'],'国会の会議録で議論は0件。2025年版の経産省戦略には言葉も出てこない','E-JP-12;E-JP-16;E-JP-18;E-JP-60'],
+ ['テレビ画面での表示の優先',['S7','英仏の制度を調査'],['S6','2024年〜 実務者協議会・検討会'],['NO','—'],['NO','—'],'検討中（2026年5月、自主規制の活用も含めて検討）','E-JP-11;E-JP-40;E-JP-42'],
+ ['文化多様性条約',['S7','2005年 採択に賛成'],['S6','2010年 国内委員会が締結を建議'],['NO','—'],['NO','—'],'未締結（2013年に外務省が理由を説明）','E-JP-52;E-JP-53;E-JP-62']
+];
+const JRL={S7:'済',S6:'済',S5:'途中まで',NO:'なし',NA:'言及なし'};
+function drawJR(){
+  document.querySelector('#jrm tbody').innerHTML=JR.map(r=>'<tr><td class="cn">'+r[0]+'</td>'+[r[1],r[2],r[3],r[4]].map(c=>'<td><span class="st '+c[0]+'">'+JRL[c[0]]+'</span><br>'+c[1]+'</td>').join('')+'<td>'+r[5]+'<span class="cid">'+r[6].replace(/;/g,'・').replace(/E-JP-/g,(m,o)=>o?'':'E-JP-')+'</span></td></tr>').join('');
+}
+function drawSteps(elId,rows){
+  const el=document.getElementById(elId);el.innerHTML='';
+  const W=Math.max(320,el.clientWidth),H=W<560?rows.length*44+20:120;
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  if(W<560){rows.forEach((r,i)=>{const y=14+i*44;
+      svg.append('circle').attr('cx',14).attr('cy',y+6).attr('r',6).attr('fill',css('--c1'));
+      if(i<rows.length-1)svg.append('line').attr('x1',14).attr('x2',14).attr('y1',y+12).attr('y2',y+44).attr('stroke',css('--line')).attr('stroke-width',2);
+      svg.append('text').attr('class','lbl').attr('x',30).attr('y',y+10).style('font-weight',700).text(r[0]+'　'+r[1]);
+      svg.append('text').attr('class','lbl m').attr('x',30).attr('y',y+28).text(r[2]);});return;}
+  const x=d3.scalePoint().domain(rows.map(r=>r[0]+r[1])).range([60,W-60]);
+  svg.append('line').attr('x1',60).attr('x2',W-60).attr('y1',40).attr('y2',40).attr('stroke',css('--line')).attr('stroke-width',2);
+  rows.forEach(r=>{const cx=x(r[0]+r[1]);
+    svg.append('circle').attr('cx',cx).attr('cy',40).attr('r',7).attr('fill',css('--c1'));
+    svg.append('text').attr('class','lbl').attr('x',cx).attr('y',20).attr('text-anchor','middle').style('font-weight',700).text(r[0]);
+    svg.append('text').attr('class','lbl').attr('x',cx).attr('y',66).attr('text-anchor','middle').text(r[1]);
+    svg.append('text').attr('class','lbl m').attr('x',cx).attr('y',84).attr('text-anchor','middle').style('font-size','11px').text(r[2]);});
+}
+function drawConv(){
+  const el=document.getElementById('c8c');el.innerHTML='';
+  const D=[['カナダ',2005],['フランス',2006],['スペイン',2006],['英国',2007],['ドイツ',2007],['イタリア',2007],['韓国',2010],['日本',null]];
+  const W=Math.max(320,el.clientWidth),rh=30,mg={t:30,r:24,b:26,l:70},H=mg.t+mg.b+D.length*rh;
+  const x=d3.scaleLinear().domain([2004,2027]).range([mg.l,W-mg.r]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('g').attr('class','grid').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(W<520?4:8).tickSize(-(H-mg.t-mg.b)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(W<520?4:8).tickFormat(d3.format('d')));
+  const x0=x(2005);
+  svg.append('line').attr('x1',x0).attr('x2',x0).attr('y1',mg.t-6).attr('y2',H-mg.b).attr('stroke','#9aa3b2').attr('stroke-dasharray','3 3');
+  svg.append('text').attr('class','lbl m').attr('x',x0).attr('y',mg.t-12).attr('text-anchor','middle').style('font-size','11px').text('2005年 採択');
+  const head=(xe,y,col)=>svg.append('path').attr('d',`M${xe-12},${y-7}L${xe},${y}L${xe-12},${y+7}Z`).attr('fill',col);
+  D.forEach((d,i)=>{const y=mg.t+i*rh+rh/2;
+    svg.append('text').attr('class','lbl').attr('x',mg.l-8).attr('y',y+4).attr('text-anchor','end').text(d[0]);
+    if(d[1]){const xe=x(d[1]),col=css('--c3');
+      if(d[1]>2005){svg.append('line').attr('x1',x0).attr('x2',xe-18).attr('y1',y).attr('y2',y).attr('stroke',col).attr('stroke-width',6);head(xe-7,y,col);}
+      svg.append('circle').attr('cx',xe).attr('cy',y).attr('r',7).attr('fill',col);
+      svg.append('text').attr('class','lbl').attr('x',xe+12).attr('y',y+4).text(d[1]+'年に締結'+(d[1]>2005?'（採択から'+(d[1]-2005)+'年）':'（採択と同じ年）'));}
+    else{const xe=x(2026.9),col=css('--c1');
+      svg.append('line').attr('x1',x0).attr('x2',xe-12).attr('y1',y).attr('y2',y).attr('stroke',col).attr('stroke-width',4).attr('stroke-dasharray','8 6');head(xe,y,col);
+      svg.append('text').attr('class','lbl').attr('x',x0+10).attr('y',y-9).style('font-size','12px').text('採択に賛成したが、2026年現在も未締結');}
+  });
+}
+function drawT7(){
+  hbars('c7a',[{cc:'仏',k:'映像作品',v:66.7,c:css('--c4'),lab:'%（3分の2）'},{cc:'仏',k:'映画',v:75,c:css('--c4'),lab:'%（4分の3）'},{cc:'独',k:'配信（法案）',v:70,c:css('--c4'),lab:'%'},{cc:'西',k:'配信・放送',v:70,c:css('--c4'),lab:'%'},{cc:'伊',k:'配信',v:70,c:css('--c4'),lab:'%'},{cc:'加',k:'放送・配信',v:30,c:css('--c4'),lab:'%（著作権の過半）'},{cc:'英',k:'公共放送',v:25,c:css('--c4'),lab:'%（C4は35%）'}],{max:100,unit:'%',l:130,kx:30});
+  hbars('c7b',[{cc:'仏',k:'映像 権利',v:72,c:css('--other'),lab:'か月'},{cc:'仏',k:'映像 独占',v:36,c:css('--c2'),lab:'か月'},{cc:'仏',k:'映画 独占',v:12,c:css('--c2'),lab:'か月'},{cc:'独',k:'独占（最長）',v:84,c:css('--c2'),lab:'か月（7年）'},{cc:'独',k:'独占（自己負担5割超）',v:36,c:css('--c2'),lab:'か月（3年）'}],{max:96,unit:'か月',l:190,kx:30,arrow:true,tv:[0,12,24,36,48,60,72,84,96]});
+  hbars('c7c',[{k:'協議せず、放送局の社内規程で放送局に',v:53.4,c:css('--dn'),lab:'%（78社）'},{k:'協議せず、それ以外の理由で放送局に',v:2.7,c:css('--dn'),lab:'%（4社）'},{k:'協議せず、制作会社に',v:3.4,c:css('--c3'),lab:'%（5社）'},{k:'協議の結果、放送局に',v:28.8,c:'#c98a64',lab:'%（42社）'},{k:'協議の結果、放送局と制作会社で折半',v:12.3,c:'#8a93a1',lab:'%（18社）'},{k:'協議の結果、制作会社にすべて',v:3.4,c:css('--c3'),lab:'%（5社）'},{k:'その他',v:8.9,c:'#3a4357',lab:'%（13社）'}],{max:60,unit:'%',l:250});
+  document.getElementById('c7cleg').innerHTML='<span>複数回答。146社に対する割合で、合計は100%を超えます</span>';
+  hbars('c7d',[{k:'制作会社',v:19.9,c:css('--c2'),lab:'%（29社）'},{k:'放送局',v:2.5,c:css('--c1'),lab:'%（4社）'}],{max:25,unit:'%',l:80});
+  hbars('c7e',[{k:'著作権の譲渡・許諾の範囲',v:71.9,c:css('--c1'),lab:'%'},{k:'著作権の譲渡対価',v:33.5,c:css('--c1'),lab:'%'},{k:'二次利用の窓口業務',v:28.8,c:css('--c1'),lab:'%'},{k:'二次利用の収益配分',v:20.3,c:css('--c1'),lab:'%'}],{max:100,unit:'%',l:170});
+  hbars('c7f1',[{cc:'仏',k:'欧州作品',v:60,c:css('--c2'),lab:'%以上'},{cc:'仏',k:'フランス語の作品',v:40,c:'#f2a47e',lab:'%以上'},{cc:'西',k:'欧州作品',v:30,c:css('--c2'),lab:'%以上'},{cc:'西',k:'うちスペイン語など',v:15,c:'#f2a47e',lab:'%以上（欧州作品の半分）'},{cc:'伊',k:'欧州作品',v:30,c:css('--c2'),lab:'%以上'},{cc:'独',k:'欧州作品',v:30,c:css('--c2'),lab:'%以上'},{cc:'英',k:'欧州作品',v:30,c:css('--c2'),lab:'%以上'},{cc:'加',k:'',v:0,none:'定めなし（見つけやすさの約束で定める）'},{cc:'米',k:'',v:0,none:'定めなし'},{cc:'韓',k:'',v:0,none:'定めなし（配信は対象外）'},{cc:'日',k:'',v:0,none:'定めなし'}],{max:100,unit:'%',l:170,kx:30});
+  hbars('c7f2',[{cc:'仏',k:'欧州作品',v:60,c:css('--c2'),lab:'%以上（視聴の多い時間帯にも）'},{cc:'仏',k:'フランス語原作の作品',v:40,c:'#f2a47e',lab:'%以上（1990年は50%、1992年から40%）'},{cc:'西',k:'欧州作品',v:51,c:css('--c2'),lab:'%以上'},{cc:'伊',k:'欧州作品',v:50,c:css('--c2'),lab:'%超（過半）'},{cc:'伊',k:'うちイタリア語（公共）',v:25,c:'#f2a47e',lab:'%（欧州作品の枠の半分。参考値）'},{cc:'伊',k:'うちイタリア語（民放など）',v:16.7,vt:'約16.7',c:'#f2a47e',lab:'%（欧州作品の枠の3分の1。参考値）'},{cc:'独',k:'',v:0,none:'数字の定めなし（「主要な部分」を欧州作品に）'},{cc:'英',k:'欧州作品',v:50,c:css('--c2'),lab:'%超（実行可能な範囲で）'},{cc:'加',k:'カナダ番組（夜・民放）',v:50,c:'#f2a47e',lab:'%以上（公共は60%）'},{cc:'米',k:'',v:0,none:'定めなし'},{cc:'韓',k:'国内制作の番組（地上波）',v:80,c:css('--c2'),lab:'%以上（総合編成局）'},{cc:'日',k:'',v:0,none:'定めなし'}],{max:100,unit:'%',l:170,kx:30});
+  hbars('c7f3',[{cc:'仏',k:'',v:0,none:'定めなし（大型館が欧州作品などの最低割合を約束）'},{cc:'西',k:'欧州作品（EU）',v:25,c:css('--c2'),lab:'%以上（上映回数）'},{cc:'伊',k:'',v:0,none:'定めなし（補助の条件として求めることはできる）'},{cc:'独',k:'',v:0,none:'定めなし'},{cc:'英',k:'',v:0,none:'廃止（1927年に導入、1983年に停止、1985年に廃止）'},{cc:'加',k:'',v:0,none:'定めなし（連邦。上映する館への助成はある）'},{cc:'米',k:'',v:0,none:'定めなし'},{cc:'韓',k:'1985年',v:40,c:'#7c8494',lab:'%（上映日数の5分の2、146日）'},{cc:'韓',k:'2006年〜',v:20,c:css('--c2'),lab:'%（上映日数の5分の1、73日）'},{cc:'日',k:'',v:0,none:'定めなし（1965年から業界の申し合わせ）'}],{max:100,unit:'%',l:170,kx:30});
+}
+function drawT8(){
+  drawJT();drawJR();
+  drawSteps('c8b',[['1962年','減税','入場税'],['1966年','製作融資','輸出振興'],['1994年','助成の拡充','芸術文化振興基金'],['2003年','ファンド・税の優遇','懇談会の提言'],['2004年','環境整備','コンテンツ促進法'],['2026年','財政支援の拡大','252億→589億円']]);
+  drawConv();
+  hbars('c8e',[{k:'米国',v:6176,c:css('--other'),n:'州の税額控除',lab:'（州の税額控除）',inside:true},{k:'中国',v:1283,c:css('--other')},{k:'フランス',v:1233,c:css('--other'),n:'CNC（配信の投資義務は含まない）',lab:'（CNCの支援。配信の投資義務は含まない）'},{k:'韓国',v:762,c:css('--other')},{k:'日本（政府全体）',v:589,ghost:252,c:css('--c1'),n:'拡大後。拡大前は252'}],{max:6500,unit:'億円',l:120});
+}
+
+const HASH_TO_TAB={broadcaster:'t9',tab9:'t9',rights:'t7',tab7:'t7',japan:'t8',tab8:'t8',timeline:'t1',tab1:'t1',matrix:'t2',tab2:'t2',france:'t3',tab3:'t3',netflix:'t4',tab4:'t4',support:'t5',tab5:'t5',sources:'t6',tab6:'t6'};
+const TAB_TO_HASH={t1:'timeline',t2:'matrix',t3:'france',t4:'netflix',t5:'support',t6:'sources',t7:'rights',t8:'japan',t9:'broadcaster'};
+function drawT9(){
+  const R=[['2014/3',97543,82362,97648,35922,98300],['2015/3',96022,86809,96376,38760,100745],['2016/3',96687,84123,96125,37166,93236],['2017/3',97976,90831,98176,40258,88223],['2018/3',98483,88146,99717,38948,80684],['2019/3',97726,87406,99322,39661,77686],['2020/3',95245,84823,99471,37027,80211],['2021/3',88421,66970,88410,31727,64055],['2022/3',84544,74740,96149,37172,69021],['2023/3',87526,77323,95236,33444,72117],['2024/3',89331,79100,97392,32762,68258],['2025/3',87715,79158,97277,34394,71011],['2026/3',89526,79493,100326,34571,61858]];
+  const K=[['日本テレビ','#FFC000'],['テレビ朝日','#FF66FF'],['TBS','#4B93EC'],['テレビ東京','#00B0F0'],['フジテレビ','#FF0000']];
+  const el=document.getElementById('c9a');el.innerHTML='';
+  const W=Math.max(320,el.clientWidth),H=380,mg={t:26,r:12,b:28,l:52};
+  const x=d3.scaleBand().domain(R.map(r=>r[0])).range([mg.l,W-mg.r]).padding(.28);
+  const y=d3.scaleLinear().domain([0,4500]).range([H-mg.b,mg.t]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('g').attr('class','grid').attr('transform',`translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-mg.l-mg.r)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(',')));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).tickValues(W<620?R.map(r=>r[0]).filter((v,i)=>i%2==0):null).tickFormat(W<620?(d=>d.slice(2)):null));
+  R.forEach(r=>{let acc=0;const bx=x(r[0]),bw=x.bandwidth();
+    K.forEach((k,i)=>{const v=r[i+1]/100;
+      svg.append('rect').attr('x',bx).attr('width',bw).attr('y',y(acc+v)).attr('height',y(acc)-y(acc+v)).attr('fill',k[1]);
+      if(i>0)svg.append('line').attr('x1',bx).attr('x2',bx+bw).attr('y1',y(acc)).attr('y2',y(acc)).attr('stroke','#fff').attr('stroke-width',1.2);
+      acc+=v;});
+    if(bw>=30||R.indexOf(r)%2==0)svg.append('text').attr('class','lbl').attr('text-anchor','middle').attr('x',bx+bw/2).attr('y',y(acc)-6).style('font-size',bw<40?'10px':'12px').text(Math.round(acc).toLocaleString());
+    svg.append('rect').attr('x',bx).attr('width',bw).attr('y',mg.t).attr('height',H-mg.b-mg.t).attr('fill','transparent')
+      .on('mousemove',ev=>showTip(ev,`<b>${r[0]}期</b>`+K.slice().reverse().map((k,j)=>{const i=K.length-1-j;return `<div class="r"><span class="k"><i style="background:${k[1]}"></i>${k[0]}</span><span>${Math.round(r[i+1]/100).toLocaleString()}</span></div>`;}).join('')+`<div class="r"><span class="k">5社計</span><span>${Math.round(acc).toLocaleString()}</span></div>`)).on('mouseleave',hideTip);
+  });
+  svg.append('line').attr('x1',mg.l).attr('x2',W-mg.r).attr('y1',y(589)).attr('y2',y(589)).attr('stroke','#fff').attr('stroke-width',2).attr('stroke-dasharray','6 4');
+  const bg=svg.append('rect').attr('x',mg.l+6).attr('y',y(589)-24).attr('height',20).attr('rx',3).attr('fill','rgba(10,14,26,.8)');
+  const tl=svg.append('text').attr('class','lbl').attr('x',mg.l+12).attr('y',y(589)-9).style('font-size','12px').text('政府全体の支援 589億円（拡大後）');
+  bg.attr('width',tl.node().getComputedTextLength()+12);
+}
+function drawT9b(){
+  const R=[['導入時',8.5,'約8.5'],['2022年',39.4,'39.4'],['2023年',36.1,'36.1'],['2024年',36.6,'36.6'],['2025年',38.1,'38.1']];
+  const el=document.getElementById('c9b');el.innerHTML='';
+  const W=Math.max(320,el.clientWidth),H=300,mg={t:24,r:12,b:30,l:44};
+  const x=d3.scaleBand().domain(R.map(r=>r[0])).range([mg.l,W-mg.r]).padding(.38);
+  const y=d3.scaleLinear().domain([0,45]).range([H-mg.b,mg.t]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('g').attr('class','grid').attr('transform',`translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-mg.l-mg.r)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x));
+  R.forEach((r,i)=>{svg.append('rect').attr('x',x(r[0])).attr('width',x.bandwidth()).attr('y',y(r[1])).attr('height',y(0)-y(r[1])).attr('fill',i==0?'#7c8494':css('--c4'));
+    svg.append('text').attr('class','lbl').attr('text-anchor','middle').attr('x',x(r[0])+x.bandwidth()/2).attr('y',y(r[1])-6).text(r[2]);});
+  const gx=(x(R[0][0])+x.bandwidth()+x(R[1][0]))/2;
+  svg.append('text').attr('class','lbl m').attr('text-anchor','middle').attr('x',gx).attr('y',y(4)).style('font-size','16px').text('…');
+}
+function drawT9c(){
+  const G='#7c8494',V=css('--c2'),T=css('--c1');
+  hbars('c9c',[{k:'YouTube',v:50.4,c:V},{k:'日本テレビ',v:47.3,c:G},{k:'TBS',v:41.0,vt:'41.0',c:G},{k:'テレビ朝日',v:37.9,c:G},{k:'フジテレビ',v:34.6,c:G},{k:'NHK',v:27.8,c:G},{k:'Amazon Prime Video',v:13.4,c:V},{k:'テレビ東京',v:11.6,c:G},{k:'TVer',v:5.9,c:T},{k:'Netflix',v:5.8,c:V}],{max:60,unit:'分',l:150});
+  const D=[['2023年',26870,443,'1.65'],['2024年',29611,653,'2.21'],['2025年',33093,805,'2.43']];
+  const el=document.getElementById('c9d');el.innerHTML='';
+  const W=Math.max(320,el.clientWidth),rh=58,mg={t:8,r:70,b:26,l:60},H=mg.t+mg.b+D.length*rh;
+  const x=d3.scaleLinear().domain([0,35000]).range([mg.l,W-mg.r]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('g').attr('class','grid').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(W<520?4:7).tickSize(-(H-mg.t-mg.b)).tickFormat(''));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-mg.b})`).call(d3.axisBottom(x).ticks(W<520?4:7).tickFormat(d3.format(',')));
+  D.forEach((d,i)=>{const y0=mg.t+i*rh,bh=36,ih=bh/1.1,cy=y0+rh/2;
+    svg.append('text').attr('class','lbl').attr('x',mg.l-8).attr('y',cy+4).attr('text-anchor','end').text(d[0]);
+    svg.append('rect').attr('x',mg.l).attr('y',cy-bh/2).attr('width',x(d[1])-mg.l).attr('height',bh).attr('fill','#3a4356');
+    svg.append('rect').attr('x',mg.l).attr('y',cy-ih/2).attr('width',Math.max(2,x(d[2])-mg.l)).attr('height',ih).attr('fill',css('--c1'));
+    svg.append('text').attr('class','lbl').attr('x',x(d[2])+8).attr('y',cy+4).style('font-size','12px').html(`<tspan fill="${css('--c1')}" font-weight="700">${d[2]}億円（${d[3]}%）</tspan>`);
+    svg.append('text').attr('class','lbl').attr('x',x(d[1])+6).attr('y',cy+4).text(d[1].toLocaleString());
+    svg.append('rect').attr('x',mg.l).attr('y',y0).attr('width',W-mg.l-mg.r).attr('height',rh).attr('fill','transparent')
+      .on('mousemove',ev=>showTip(ev,`<b>${d[0]}</b><div class="r"><span class="k">ネット広告の媒体費</span><span>${d[1].toLocaleString()}億円</span></div><div class="r"><span class="k">うち放送局の配信</span><span>${d[2]}億円（${d[3]}%）</span></div>`)).on('mouseleave',hideTip);});
+}
+function render(){const on=document.querySelector('section.tab.on').id;if(on=='t3'){drawC3d();drawC3();}if(on=='t4'){drawC4();drawC4b();}if(on=='t5')drawC5();if(on=='t7')drawT7();if(on=='t8')drawT8();if(on=='t9'){drawT9();drawT9b();drawT9c();}}
+function switchTab(tabId,updateHistory=true){
+  const b=document.querySelector(`.tabs button[data-t="${tabId}"]`);if(!b)return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===tabId));
+  hideTip();render();
+  if(updateHistory){const nh='#'+TAB_TO_HASH[tabId];if(location.hash!==nh)history.pushState(null,'',nh);}
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.t,true));
+const SUB={'france-declared':['t3',null],'france-declared-av':['t3','映像'],'france-declared-cin':['t3','映画'],'france-certified':['t3',null],'netflix-estimate':['t4',null],'rights-independent':['t7',null],'rights-japan':['t7',null],'quota':['t7',null],'quota-vod':['t7',null],'quota-tv':['t7',null],'quota-cinema':['t7',null],'prominence':['t7',null],'japan-timeline':['t8',null],'japan-prewar':['t8',null],'japan-reach':['t8',null],'japan-convention':['t8',null],'japan-budget':['t8',null],'broadcaster-funding':['t9',null],'uk-indie':['t9',null],'entry':['t9',null]};
+function syncFromHash(){const h=decodeURIComponent(location.hash.replace('#','')).toLowerCase();if(!h)return;
+  if(HASH_TO_TAB[h]){switchTab(HASH_TO_TAB[h],false);return;}
+  if(h.startsWith('src-')){switchTab('t6',false);const el=document.getElementById(h);if(el)setTimeout(()=>{const off=(document.querySelector('.tabs')||{}).offsetHeight||0;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off-12,behavior:'auto'});},60);return;}
+  if(SUB[h]){const [tab,view]=SUB[h];if(view)C3D=view;switchTab(tab,false);
+    const id=h.replace(/-(av|cin)$/,'');const el=document.getElementById(id);
+    if(el)setTimeout(()=>{const off=(document.querySelector('.tabs')||{}).offsetHeight||0;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off-12,behavior:'auto'});},60);}}
+window.addEventListener('hashchange',syncFromHash);window.addEventListener('popstate',syncFromHash);
+window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(render,150);});
+drawTL();drawMX();syncFromHash();render();
+</script>
+</body>
+</html>
